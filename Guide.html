@@ -499,11 +499,11 @@ tbody tr:hover { background: var(--accent-soft); }
                         <tbody>
                             <tr><td><strong>Intelligence Quotient</strong></td><td><code>I.Q.</code></td><td>Grants a one-time <code>+(I.Q. − 14)%</code> bonus to all skills that use I.Q.</td></tr>
                             <tr><td><strong>Mental Endurance</strong></td><td><code>M.E.</code></td><td>Grants <code>+floor((M.E. − 14) / 2)</code> to <strong>Save vs. Insanity &amp; Psionics</strong>.</td></tr>
-                            <tr><td><strong>Mental Affinity</strong></td><td><code>M.A.</code></td><td>Sets your <strong>Trust / Intimidate %</strong> (`40%` at 16 up to `97%` at 30).</td></tr>
-                            <tr><td><strong>Physical Strength</strong></td><td><code>P.S.</code></td><td>Adds <code>+(P.S. − 15)</code> to all damaging melee attacks and scales Carry/Lift kg (`P.S. × 4.5 kg` up to 16, `× 9.0 kg` at 17+; Lift = `2×` Carry).</td></tr>
+                            <tr><td><strong>Mental Affinity</strong></td><td><code>M.A.</code></td><td>Sets your <strong>Trust / Intimidate %</strong> (<code>40%</code> at 16 up to <code>97%</code> at 30).</td></tr>
+                            <tr><td><strong>Physical Strength</strong></td><td><code>P.S.</code></td><td>Adds <code>+(P.S. − 15)</code> to all damaging melee attacks and scales Carry/Lift kg (<code>P.S. × 4.5 kg</code> up to 16, <code>× 9.0 kg</code> at 17+; Lift = <code>2×</code> Carry).</td></tr>
                             <tr><td><strong>Physical Prowess</strong></td><td><code>P.P.</code></td><td>Adds <code>+floor((P.P. − 14) / 2)</code> to <strong>Strike, Parry, Dodge, and Initiative</strong>.</td></tr>
                             <tr><td><strong>Physical Endurance</strong></td><td><code>P.E.</code></td><td>Adds <code>+floor((P.E. − 14) / 2)</code> to <strong>Save vs. Poison, Disease &amp; Infection</strong>, raises Coma/Death Save %, and grants <code>1.35×</code> natural healing speed at 16+.</td></tr>
-                            <tr><td><strong>Physical Beauty</strong></td><td><code>P.B.</code></td><td>Sets <strong>Charm / Impress %</strong> (`30%` at 16 up to `92%` at 30).</td></tr>
+                            <tr><td><strong>Physical Beauty</strong></td><td><code>P.B.</code></td><td>Sets <strong>Charm / Impress %</strong> (<code>30%</code> at 16 up to <code>92%</code> at 30).</td></tr>
                             <tr><td><strong>Speed</strong></td><td><code>Spd</code></td><td>Sets tactical movement per 15s combat round: <strong><code>Spd × 4.57 m</code></strong>.</td></tr>
                         </tbody>
                     </table>
@@ -549,7 +549,7 @@ tbody tr:hover { background: var(--accent-soft); }
                 <p>You can layer multiple items onto the same Paper Doll slot (<code>Head</code>, <code>Face</code>, <code>Arms</code>, <code>Torso</code>, <code>Back</code>, <code>Hands</code>, <code>Legs</code>, <code>Feet</code>). There is no rigid slot lock per layer—only <strong>Worn Order</strong>:</p>
                 <ul>
                     <li><strong>Outermost Takes the Hit First:</strong> Equipping an item places it on the <strong>outside</strong>. Use the up/down layering arrows in your Paper Doll to slide a <code>PASGT Vest</code> under a raincoat or outside your sweatshirt.</li>
-                    <li><strong>Damage Routing:</strong> Hits strike the outermost armour piece covering that limb first (e.g., jacket → vest → natural <strong>S.D.C.</strong> → <strong>HP</strong>). Plain cloth absorbs `0` damage, while ballistic/riot gear blocks hits with its <strong>A.R.</strong> until its Armour S.D.C. breaks to `0`.</li>
+                    <li><strong>Damage Routing:</strong> Hits strike the outermost armour piece covering that limb first (e.g., jacket → vest → natural <strong>S.D.C.</strong> → <strong>HP</strong>). Plain cloth absorbs <code>0</code> damage, while ballistic/riot gear blocks hits with its <strong>A.R.</strong> until its Armour S.D.C. breaks to <code>0</code>.</li>
                     <li><strong>Armour Penalties:</strong> Heavy vests and riot helmets stack Prowl (up to <code>-80%</code>) and Speed (up to <code>-70%</code>) penalties, so strip heavy plates when scouting silently.</li>
                 </ul>
             </div>
@@ -578,13 +578,13 @@ tbody tr:hover { background: var(--accent-soft); }
                 </div>
                 <ul>
                     <li><strong>Auto-Consume (<code>🍽️ AUTO</code>):</strong> Enable character-level <strong>Auto-Consume</strong> and flag safe rations with <strong>Enable Auto-Consume</strong> so your survivor automatically eats and drinks during long rests without touching spoiled food or items banned by your dietary traits.</li>
-                    <li><strong>Sleep Debt &amp; Fatigue Penalties:</strong> Staying awake at <code>Fatigue &gt;= 80</code> builds Sleep Debt. Being <strong>Tired (`50–69`)</strong> gives `-1` combat/`-5%` skills; <strong>Fatigued (`70–89`)</strong> gives `0.85× Spd`, `-2` combat, `-15%` skills; <strong>Exhausted (`90–100`)</strong> gives `0.65× Spd`, `-3` combat, `-25%` skills.</li>
+                    <li><strong>Sleep Debt &amp; Fatigue Penalties:</strong> Staying awake at <code>Fatigue &gt;= 80</code> builds Sleep Debt. Being <strong>Tired (<code>50–69</code>)</strong> gives <code>-1</code> combat / <code>-5%</code> skills; <strong>Fatigued (<code>70–89</code>)</strong> gives <code>0.85× Spd</code>, <code>-2</code> combat, <code>-15%</code> skills; <strong>Exhausted (<code>90–100</code>)</strong> gives <code>0.65× Spd</code>, <code>-3</code> combat, <code>-25%</code> skills.</li>
                 </ul>
 
                 <h3>Food Spoilage, Grid Power &amp; Purification</h3>
                 <ul>
                     <li><strong>Keep Perishables Cold:</strong> Ultra-perishables (raw meat, sashimi, milk, blood bags) spoil in <code>24h</code> at room temperature; cooked food (onigiri, bento, bread) in <code>48h</code>; produce in <code>96h</code>. Storing food in a <strong>Refrigerator/Freezer</strong> extends shelf life <code>4×</code> while the <strong>Electrical Grid</strong> is ON; <strong>Coolers/Iceboxes</strong> grant <code>1.5×</code> even in blackouts.</li>
-                    <li><strong>Tainted Rations:</strong> Eating spoiled food or dirty water triggers a <strong>Save vs. Poison</strong> (`1d20 + PE Save &gt;= 14`). Failing inflicts <strong>12 hours of Food Poisoning</strong> (<code>0.85× Spd</code>, <code>-2</code> combat, <code>-15%</code> skills) and heavy dehydration. Right-click <strong>Water Purification Tablets</strong> (<code>🧪 Purify</code>) to clean tainted food or water beforehand!</li>
+                    <li><strong>Tainted Rations:</strong> Eating spoiled food or dirty water triggers a <strong>Save vs. Poison</strong> (<code>1d20 + PE Save &gt;= 14</code>). Failing inflicts <strong>12 hours of Food Poisoning</strong> (<code>0.85× Spd</code>, <code>-2</code> combat, <code>-15%</code> skills) and heavy dehydration. Right-click <strong>Water Purification Tablets</strong> (<code>🧪 Purify</code>) to clean tainted food or water beforehand!</li>
                 </ul>
 
                 <h3>Treating Wounds (The 10-Part Health Modal)</h3>
@@ -593,11 +593,11 @@ tbody tr:hover { background: var(--accent-soft); }
                     <table>
                         <thead><tr><th>Emergency</th><th>What to Use</th><th>Effect</th></tr></thead>
                         <tbody>
-                            <tr><td><strong>🩸 Bleeding Limb</strong></td><td>Bandage, Gauze, Suture Kit, Tourniquet</td><td>Stops blood loss immediately; Bandage/Gauze/Sutures mark the limb <strong>Bandaged</strong> (`2×` sleep HP recovery + small S.D.C./HP boost).</td></tr>
-                            <tr><td><strong>🦠 Wound Infection</strong></td><td>Oronine H, Makiron, Alcohol, or Antibiotics</td><td>Antiseptics clear one infected limb; <strong>Antibiotics</strong> clear all infections and shave `-6h` off sickness. Infected limbs add `+2 fatigue/hr`.</td></tr>
-                            <tr><td><strong>🦴 Crippled Leg / Arm</strong></td><td>Medical Splint</td><td>Cuts crippled-leg speed penalty (`0.50× → 0.75×`) and crippled-arm penalty (`-2 → -1`) in half, plus grants `2×` sleep HP healing.</td></tr>
-                            <tr><td><strong>🤢 Food Poisoning / Pain</strong></td><td>Seirogan, Antidote, Bufferin, Morphine, Epinephrine</td><td>Clears up to `12h` sickness (`Antidote/Seirogan`), restores S.D.C. / lowers fatigue (`Morphine`/`OTC`), or wakes you from exhaustion (`Epinephrine`).</td></tr>
-                            <tr><td><strong>💧 Severe Shock / Blood Loss</strong></td><td>Saline IV or Blood Bag *(check not spoiled!)*</td><td><code>Saline IV</code> restores `600–2000` hydration; fresh <code>Blood Bag</code> restores `5–12 HP`.</td></tr>
+                            <tr><td><strong>🩸 Bleeding Limb</strong></td><td>Bandage, Gauze, Suture Kit, Tourniquet</td><td>Stops blood loss immediately; Bandage/Gauze/Sutures mark the limb <strong>Bandaged</strong> (<code>2×</code> sleep HP recovery + small S.D.C./HP boost).</td></tr>
+                            <tr><td><strong>🦠 Wound Infection</strong></td><td>Oronine H, Makiron, Alcohol, or Antibiotics</td><td>Antiseptics clear one infected limb; <strong>Antibiotics</strong> clear all infections and shave <code>-6h</code> off sickness. Infected limbs add <code>+2 fatigue/hr</code>.</td></tr>
+                            <tr><td><strong>🦴 Crippled Leg / Arm</strong></td><td>Medical Splint</td><td>Cuts crippled-leg speed penalty (<code>0.50× → 0.75×</code>) and crippled-arm penalty (<code>-2 → -1</code>) in half, plus grants <code>2×</code> sleep HP healing.</td></tr>
+                            <tr><td><strong>🤢 Food Poisoning / Pain</strong></td><td>Seirogan, Antidote, Bufferin, Morphine, Epinephrine</td><td>Clears up to <code>12h</code> sickness (<code>Antidote/Seirogan</code>), restores S.D.C. / lowers fatigue (<code>Morphine</code>/<code>OTC</code>), or wakes you from exhaustion (<code>Epinephrine</code>).</td></tr>
+                            <tr><td><strong>💧 Severe Shock / Blood Loss</strong></td><td>Saline IV or Blood Bag <em>(check not spoiled!)</em></td><td><code>Saline IV</code> restores <code>600–2000</code> hydration; fresh <code>Blood Bag</code> restores <code>5–12 HP</code>.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -616,11 +616,11 @@ tbody tr:hover { background: var(--accent-soft); }
             <div class="sec-body">
                 <h3>Movement, Waypoints &amp; Map Navigation</h3>
                 <ul>
-                    <li><strong>Drag &amp; Measure:</strong> Drag your token across the map to preview distance in meters against your round movement allowance (`Spd × 4.57 m`, modified by encumbrance, wounds, and armour).</li>
+                    <li><strong>Drag &amp; Measure:</strong> Drag your token across the map to preview distance in meters against your round movement allowance (<code>Spd × 4.57 m</code>, modified by encumbrance, wounds, and armour).</li>
                     <li><strong>Multi-Segment Paths:</strong> While dragging your token (or measuring with <kbd>M</kbd>), press <kbd>Space</kbd> to drop a corner waypoint pin around walls or hallways, and <kbd>Backspace</kbd> to undo the last pin.</li>
                     <li><strong>Rotate Facing (<kbd>Q</kbd> / <kbd>E</kbd>):</strong> Select your token and tap <kbd>Q</kbd> or <kbd>E</kbd> to aim your flashlight cone or vehicle facing.</li>
                     <li><strong>Ping the Table (<kbd>Space</kbd>):</strong> When not dragging, tap <kbd>Space</kbd> to send a pulsing tactical ping at your cursor visible to everyone above Fog of War.</li>
-                    <li><strong>Multi-Story Floors:</strong> Inside multi-story buildings (e.g. `Eki` stations or hospitals), use the floor switcher (`B1`–`20F`) when taking stairs or elevators.</li>
+                    <li><strong>Multi-Story Floors:</strong> Inside multi-story buildings (e.g. <code>Eki</code> stations or hospitals), use the floor switcher (<code>B1</code>–<code>20F</code>) when taking stairs or elevators.</li>
                 </ul>
 
                 <h3>Flashlights, Batteries &amp; Darkness</h3>
@@ -630,10 +630,10 @@ tbody tr:hover { background: var(--accent-soft); }
                     <li><strong>Light Gives You Away:</strong> Carrying an active beam makes you visible to zombies out to at least <strong>32 meters</strong> regardless of sneaking or night ambient darkness! Flick your beam <strong>None</strong> before crossing open streets at night.</li>
                 </ul>
 
-                <h3>Stealth (`🤫 Sneak`) &amp; Weather Masking</h3>
+                <h3>Stealth (<code>🤫 Sneak</code>) &amp; Weather Masking</h3>
                 <ul>
-                    <li><strong>Toggle <code>🤫 Sneak</code>:</strong> When unlit and sneaking, unalerted zombies suffer reduced sight (`0.75×` distance), narrower peripheral awareness (`2.5m`), and shrunk point-blank auto-spot (`2.0m`). Beyond point-blank, zombies must beat a Perception roll penalized by your live <strong>Prowl %</strong>.</li>
-                    <li><strong>Use Bad Weather:</strong> <strong>Fog</strong> caps zombie sight at `18m`; <strong>Rain</strong> shrinks sight (`0.85×`) and muffles sound (`0.70×`); <strong>Storms</strong> slash sight (`0.72×`) and cut gunfire noise more than in half (`0.45×`)!</li>
+                    <li><strong>Toggle <code>🤫 Sneak</code>:</strong> When unlit and sneaking, unalerted zombies suffer reduced sight (<code>0.75×</code> distance), narrower peripheral awareness (<code>2.5m</code>), and shrunk point-blank auto-spot (<code>2.0m</code>). Beyond point-blank, zombies must beat a Perception roll penalized by your live <strong>Prowl %</strong>.</li>
+                    <li><strong>Use Bad Weather:</strong> <strong>Fog</strong> caps zombie sight at <code>18m</code>; <strong>Rain</strong> shrinks sight (<code>0.85×</code>) and muffles sound (<code>0.70×</code>); <strong>Storms</strong> slash sight (<code>0.72×</code>) and cut gunfire noise more than in half (<code>0.45×</code>)!</li>
                 </ul>
 
                 <h3>Vehicles</h3>
@@ -654,40 +654,40 @@ tbody tr:hover { background: var(--accent-soft); }
                     <li><strong>To-Hit Math:</strong> <code>1d20 + Strike Bonuses + Fire Mode + Cover + Range + Swarm + Status</code> hits if strictly <strong>greater than target's Effective A.R.</strong> A <strong>Natural 20</strong> always hits (Critical), while modified totals of <code>&lt;= 4</code> (Melee) or <code>&lt;= 8</code> (Ranged) always miss.</li>
                     <li><strong>Fire Modes:</strong>
                         <ul>
-                            <li><code>Single Shot</code> (`0`, `1×` dmg, 1 action) · <code>Aimed Shot</code> (`+3` Strike, `1×` dmg, <strong>2 actions</strong>)</li>
-                            <li><code>Short Burst</code> (`+1`, `2×` dmg, 3 rds) · <code>Long Burst</code> (`-1`, `5×` dmg, 10 rds) · <code>Full Auto</code> (`-3`, `10×` dmg, 20 rds) · <code>Wild</code> (`-6`, `1×`)</li>
+                            <li><code>Single Shot</code> (<code>0</code>, <code>1×</code> dmg, 1 action) · <code>Aimed Shot</code> (<code>+3</code> Strike, <code>1×</code> dmg, <strong>2 actions</strong>)</li>
+                            <li><code>Short Burst</code> (<code>+1</code>, <code>2×</code> dmg, 3 rds) · <code>Long Burst</code> (<code>-1</code>, <code>5×</code> dmg, 10 rds) · <code>Full Auto</code> (<code>-3</code>, <code>10×</code> dmg, 20 rds) · <code>Wild</code> (<code>-6</code>, <code>1×</code>)</li>
                         </ul>
                     </li>
                     <li><strong>Quick Reload (<code>🔄</code>) &amp; Maintenance (<code>🧼</code>):</strong> Click <code>🔄</code> beside a firearm macro to swap its empty mag with the fullest compatible loaded magazine in your backpack. Firing increases weapon fouling—clean your gun with a <strong>Cleaning Kit</strong> or <strong>Gun Oil</strong> before jam chance spikes!</li>
-                    <li><strong>Attachments &amp; Natural Weapons:</strong> Scopes (`+2` Strike, `1.5×` range), Red Dots (`+1`), Suppressors (`0.30×` gunshot noise radius!), Bayonets, and any claws/bites/kicks from Mutations appear automatically in your macros.</li>
-                    <li><strong>Called Shots:</strong> Aiming at specific limbs imposes size penalties—Legs/Arms (`-3` Ranged / `0` Melee), Head/Hands/Feet (`-4` Ranged / `-2` Melee).</li>
+                    <li><strong>Attachments &amp; Natural Weapons:</strong> Scopes (<code>+2</code> Strike, <code>1.5×</code> range), Red Dots (<code>+1</code>), Suppressors (<code>0.30×</code> gunshot noise radius!), Bayonets, and any claws/bites/kicks from Mutations appear automatically in your macros.</li>
+                    <li><strong>Called Shots:</strong> Aiming at specific limbs imposes size penalties—Legs/Arms (<code>-3</code> Ranged / <code>0</code> Melee), Head/Hands/Feet (<code>-4</code> Ranged / <code>-2</code> Melee).</li>
                 </ul>
 
                 <h3>Defending Yourself (Ties Go to the Defender!)</h3>
                 <ul>
                     <li><strong>🛡️ Parry (Melee only):</strong> <code>1d20 + Parry</code>. Costs <strong>0 actions</strong> (Auto-Parry) if you have any Hand-to-Hand training beyond <code>None</code>!</li>
-                    <li><strong>💨 Dodge (Melee or Ranged):</strong> <code>1d20 + Dodge</code> (`1` action). Note the official <em>Dead Reign</em> rule: dodging modern gunfire carries a stiff <strong><code>-10</code> penalty</strong>—use hard cover!</li>
-                    <li><strong>🤸 Roll with Impact (Melee only):</strong> <code>1d20 + Roll</code> (`1` action) to halve incoming melee damage on a hit.</li>
+                    <li><strong>💨 Dodge (Melee or Ranged):</strong> <code>1d20 + Dodge</code> (<code>1</code> action). Note the official <em>Dead Reign</em> rule: dodging modern gunfire carries a stiff <strong><code>-10</code> penalty</strong>—use hard cover!</li>
+                    <li><strong>🤸 Roll with Impact (Melee only):</strong> <code>1d20 + Roll</code> (<code>1</code> action) to halve incoming melee damage on a hit.</li>
                 </ul>
 
                 <h3>Surviving Zombie Encounters</h3>
                 <div class="callout danger">
                     <span class="callout-title">Three Rules That Save Survivors</span>
-                    <strong>1. Break Grabs Fast:</strong> If a zombie grabs you (<code>✊ Grabbed</code> gives `-4` Strike/Dodge and `-2` Parry), use <strong>💪 Break Free</strong> (1 action opposed <code>P.S.</code> check) before neighboring zombies stack Swarm bonuses.<br>
-                    <strong>2. Avoid Bites Without Armour:</strong> A zombie bite that breaches your armour and S.D.C. to draw flesh HP forces a <strong>Save vs. Infection (`>= 14`)</strong>.<br>
-                    <strong>3. Pulp Downed Corpses (`🔨 Pulp Corpse`):</strong> Knocking a zombie's Torso to <code>0 HP</code> only <strong>Downs</strong> it (`⚠️`)—it can get back up hours later! Stand adjacent and click <strong>🔨 Pulp Corpse</strong> (or blast Torso to `-maxHP`) until it shows <code>💀</code>.
+                    <strong>1. Break Grabs Fast:</strong> If a zombie grabs you (<code>✊ Grabbed</code> gives <code>-4</code> Strike/Dodge and <code>-2</code> Parry), use <strong>💪 Break Free</strong> (1 action opposed <code>P.S.</code> check) before neighboring zombies stack Swarm bonuses.<br>
+                    <strong>2. Avoid Bites Without Armour:</strong> A zombie bite that breaches your armour and S.D.C. to draw flesh HP forces a <strong>Save vs. Infection (<code>&gt;= 14</code>)</strong>.<br>
+                    <strong>3. Pulp Downed Corpses (<code>🔨 Pulp Corpse</code>):</strong> Knocking a zombie's Torso to <code>0 HP</code> only <strong>Downs</strong> it (<code>⚠️</code>)—it can get back up hours later! Stand adjacent and click <strong>🔨 Pulp Corpse</strong> (or blast Torso to <code>-maxHP</code>) until it shows <code>💀</code>.
                 </div>
 
                 <h3>Deploying Traps, Flares &amp; Lures</h3>
-                <p>Use the <strong>🪤 Deploy</strong> button on items in your inventory to arm <strong>Bear Traps</strong> (`3d6` leg clamp + bleeding), <strong>Tripwire Bells</strong> (`25m` alarm), <strong>Emergency Flares</strong> (`24m` red light for 30 min), or <strong>Stereo Boomboxes / Timer Alarms</strong> (`65m` / `35m` zombie distraction lures).</p>
+                <p>Use the <strong>🪤 Deploy</strong> button on items in your inventory to arm <strong>Bear Traps</strong> (<code>3d6</code> leg clamp + bleeding), <strong>Tripwire Bells</strong> (<code>25m</code> alarm), <strong>Emergency Flares</strong> (<code>24m</code> red light for 30 min), or <strong>Stereo Boomboxes / Timer Alarms</strong> (<code>65m</code> / <code>35m</code> zombie distraction lures).</p>
             </div>
         </section>
 
         <!-- SECTION 7 -->
-        <section class="doc-section" id="sec-7" data-search-title="mutations project kuro-ame compounds restructuring resolve chrysalis tailored gear abilities">
+        <section class="doc-section" id="sec-7" data-search-title="mutations project kuro-ame compounds restructuring resolve chrysalis tailored gear abilities background calculations stats ms pi pa mc instability matrix">
             <div class="sec-head">
                 <span class="sec-num">SECTION 07</span>
-                <h2>Project Kuro-Ame: Genetic Mutations</h2>
+                <h2>Project Kuro-Ame: Mutations &amp; Background Math</h2>
             </div>
             <div class="sec-body">
                 <h3>What Happens When You Mutate</h3>
@@ -695,34 +695,105 @@ tbody tr:hover { background: var(--accent-soft); }
                 <ol class="step-list">
                     <li class="step-item">
                         <span class="step-badge">1</span>
-                        <div><strong>Cellular Restructuring Fever:</strong> When your body crosses its saturation tipping point, you enter a <strong>Cellular Restructuring</strong> fever (lasting several hours; imposes <code>-2</code> Combat and <code>-15%</code> Skills while cells rebuild).</div>
+                        <div><strong>Cellular Restructuring Fever:</strong> When your body reaches <code>MS &gt;= 25</code>, you enter a <strong>Cellular Restructuring</strong> fever lasting <strong><code>1d6 + 2</code> in-game hours</strong> (imposes <code>-2</code> Combat and <code>-15%</code> Skills while cells rebuild).</div>
                     </li>
                     <li class="step-item">
                         <span class="step-badge">2</span>
-                        <div><strong>Manifest When Ready (<code>⚡ Resolve Mutation</code>):</strong> Once Restructuring finishes, your sheet waits for you with an <strong>⚡ Resolve Mutation</strong> button. Click it to manifest your new mutation (and if you have <code>Robust Genetics</code>, pick between two paths).</div>
+                        <div><strong>Manifest When Ready (<code>⚡ Resolve Mutation</code>):</strong> Once Restructuring finishes, time pauses it on your sheet with an <strong>⚡ Resolve Mutation</strong> button. Clicking it expends <code>25 MS</code> and resolves your new mutation (or lets <code>Robust Genetics</code> characters choose between <strong>2 rolled candidates</strong>).</div>
                     </li>
                     <li class="step-item">
                         <span class="step-badge">3</span>
-                        <div><strong>Crossing the Threshold (Chrysalis):</strong> Deep commitment to a single genetic strain can trigger a violent 24-hour <strong>Chrysalis Fever Coma</strong>. Resolving it (<strong>⚡ Resolve Chrysalis</strong>) permanently transforms you into a Threshold archetype and unlocks Apex powers.</div>
+                        <div><strong>Crossing the Threshold (Chrysalis):</strong> Deep commitment to one Line triggers a <strong><code>24–48 hour</code> Chrysalis Fever Coma</strong>. Resolving it (<strong>⚡ Resolve Chrysalis</strong>) can permanently lock your Threshold archetype and unlock Apex powers.</div>
                     </li>
                 </ol>
 
-                <h3>Countermeasures &amp; Medical Compounds</h3>
+                <h3>The Four Background Trackers (GM-Hidden Stats)</h3>
+                <p>While the VTT hides exact tracker numbers from your Character Sheet to preserve horror and uncertainty, four biological stats govern every mutation event behind the scenes:</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Hidden Stat</th><th>What It Tracks</th><th>Automatic Thresholds &amp; Daily Shifts</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Mutagenic Saturation (<code>MS</code>)</strong></td><td>Accumulated XE-88 mutagenic buildup in your cells.</td><td>Crossing <strong><code>MS &gt;= 25</code></strong> starts Restructuring (each resolution spends <code>25 MS</code>; if <code>MS &gt;= 25</code> remains afterward, another cycle queues automatically).</td></tr>
+                            <tr><td><strong>Primer Affinity (<code>PA</code>, <code>0–100</code> per Line)</strong></td><td>How strongly your DNA aligns to each of the 12 Mutation Lines.</td><td>Caps at <strong><code>85%</code></strong> Pre-Threshold (<code>95%</code> Post-Threshold). Decays naturally by <strong><code>-5 PA / 24h</code></strong> across all lines.</td></tr>
+                            <tr><td><strong>Physiological Instability (<code>PI</code>)</strong></td><td>Cellular stress &amp; genetic fragility pushing rolls toward flaws.</td><td>Each resolution adds <code>+10 PI</code> (<code>+15 PI</code> on <code>Nue</code>; halved if stabilized). Decays <strong><code>-1d4 PI / clean rest day</code></strong> (fed, hydrated, Fatigue &lt; 90; <code>-2d4</code> with <code>Cellular Purity</code>; <strong>blocked</strong> if unfed at <code>MC 8+</code>).</td></tr>
+                            <tr><td><strong>Metabolic Cost (<code>MC</code>)</strong></td><td>Sum of active mutation upkeep weights (can be negative via <em>Light Eater</em>, <em>Forager's Gut</em>, etc., min <code>0</code>).</td><td>Multiplies hourly calorie &amp; hydration burn rates from <code>1.0×</code> up to <code>4.0×</code> (see MC Tier table below).</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Compounds &amp; Environmental Exposure Math</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Source / Trigger</th><th><code>MS</code></th><th><code>PI</code>*</th><th><code>PA</code></th><th>Special Notes</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Kuro-Serum (Type-C Catalyst)</strong></td><td><code>+35</code></td><td><code>+10</code></td><td><code>0</code></td><td>Raw XE-88 injectable; immediately crosses the <code>25 MS</code> trigger threshold.</td></tr>
+                            <tr><td><strong>NASDA Gold-Grade (Refined Catalyst)</strong></td><td><code>+30</code></td><td><code>+4</code></td><td><code>0</code></td><td>Clean corporate catalyst with sharply reduced instability spike.</td></tr>
+                            <tr><td><strong>Line Primer (Type-P, per Line)</strong></td><td><code>+5</code></td><td><code>+5</code></td><td><code>+35</code> (to Line)</td><td>Tunes your DNA to one of the 12 Lines. With <code>Genetic Purity Lock</code>, non-Kaguya primers add <code>+5</code> extra <code>PI</code>.</td></tr>
+                            <tr><td><strong>Beta-Blocker IX (Stabilizer)</strong></td><td><code>0</code></td><td><code>-15</code></td><td><code>0</code></td><td>Halves all positive <code>PI</code> gained for <strong>24 in-game hours</strong> without stripping mutations.</td></tr>
+                            <tr><td><strong>Hakuro Purifier ("White-Out", Type-Z)</strong></td><td><code>-40</code></td><td><code>-20</code></td><td><code>0</code></td><td>Strips <strong><code>1d4</code></strong> random Pre-Threshold mutations (reversing their attribute rolls), deals <strong><code>2d6</code> Torso trauma</strong>, and inflicts <strong><code>12h</code> nausea</strong>. Never removes Threshold/Apex!</td></tr>
+                            <tr><td><strong>Radiation Exposure</strong></td><td><code>+10</code> / 25 Rads</td><td><code>+15</code> / 25 Rads</td><td><code>0</code></td><td><code>Genetic Purity Lock</code> adds <code>+5</code> extra <code>PI</code>.</td></tr>
+                            <tr><td><strong>Portal Storm / Tainted Mutant Flesh</strong></td><td><code>+15</code> / <code>+10</code></td><td><code>+15</code> / <code>+10</code></td><td><code>0</code></td><td>Random environmental XE-88 surges without Primer alignment.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="font-size:13px;color:var(--text-muted);"><em>*While stabilized by Beta-Blocker IX, any positive <code>PI</code> added by compounds, triggers, resolutions, or Chrysalis is halved (rounded down).</em></p>
+
+                <h3>Background Resolution Math (Source Tree &amp; Instability Matrix)</h3>
+                <p>When you click <strong>⚡ Resolve Mutation</strong>, the server computes three steps automatically:</p>
                 <ul>
-                    <li><strong>Beta-Blocker IX (Genetic Stabilizer):</strong> Calms systemic physiological instability for 24 in-game hours without removing your existing mutations.</li>
-                    <li><strong>Hakuro Purifier ("White-Out", Type-Z):</strong> Emergency purge serum that strips <code>1d4</code> random Pre-Threshold mutations (and reverses their attribute changes), at the cost of `2d6` HP/S.D.C. shock and 12 hours of sickness. <strong>Never removes Threshold or Apex mutations!</strong></li>
+                    <li><strong>1. Source Tree Roll (<code>1d100 &lt;= effective PA</code>):</strong> Checks the Line with your highest <code>PA</code> (capped at <code>85%</code> Pre-Threshold or <code>95%</code> Post-Threshold). On a roll <code>&lt;= effective PA</code>, the mutation draws from that Line; otherwise it falls back to the <strong>General 1D100 Unstable Pool</strong>.</li>
+                    <li><strong>2. Instability Matrix (<code>1d100 + PI − P.E.</code>, <code>+10</code> if <code>Unstable Genome</code>):</strong> High <strong>P.E.</strong> shields you against bad mutations while accumulated <strong>PI</strong> pushes the total higher:
+                        <div class="table-wrap" style="margin-top:8px;">
+                            <table>
+                                <thead><tr><th>Instability Total</th><th>Outcome</th><th>Exact Background Effect</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>&lt;= 45</code></td><td><strong>Beneficial</strong></td><td>Prioritizes upgrading an owned Tier-1 mutation with an upgrade link (<code>nextId</code>); otherwise draws from the Beneficial pool (including Apex mutations if Post-Threshold on that Line).</td></tr>
+                                    <tr><td><code>46–65</code></td><td><strong>Neutral</strong></td><td>Draws a Neutral/Morphological trait (rolls again in other neutral pools if the Line is exhausted).</td></tr>
+                                    <tr><td><code>66–90</code></td><td><strong>Detrimental</strong></td><td>Draws <code>1</code> Detrimental flaw (excluding Post-Threshold-only Apex Hazards).</td></tr>
+                                    <tr><td><code>91–115</code></td><td><strong>Cellular Shock</strong></td><td>Deals <strong><code>2d6</code> Torso HP</strong>, inflicts permanent <strong><code>-1 P.B.</code></strong> (min 1), and adds <code>1</code> Detrimental mutation.</td></tr>
+                                    <tr><td><code>116+</code></td><td><strong>Systemic Collapse</strong></td><td>Forces a <strong>Coma/Death Save</strong> (<code>50% + P.E. Coma Bonus</code>), inflicts <strong><code>4d6</code> Torso HP</strong>, and forces <strong><code>2</code> Detrimental</strong> mutations.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </li>
+                    <li><strong>3. Cancellations, Stacking &amp; Duplicates:</strong> Rolling a mutation that conflicts (<code>cancels</code>) with an existing Trait or Mutation removes the conflicting entry instead of adding the new one (reversing its attribute rolls). On General <code>1D100</code> tables, rolling an owned <code>[Stacks]</code> trait a second time upgrades it to its <strong>Tier II Extreme</strong>; rolling any other duplicate shifts down row-by-row (wrapping <code>99–00 → 01–02</code>).</li>
                 </ul>
 
-                <h3>Reading Your Sheet, Gear Locks &amp; Appetite</h3>
+                <h3>Threshold Chrysalis Math</h3>
+                <p>Chrysalis begins automatically when you meet <strong>all three conditions</strong>: <code>&gt;= 5</code> mutations belonging to one Line, <code>PA &gt;= 65</code> in that Line, and <code>MS &gt;= 50</code>. After a <code>24–48h</code> fever coma, clicking <strong>⚡ Resolve Chrysalis</strong> rolls <code>1d100</code> against:</p>
+                <div class="callout">
+                    <strong>Chrysalis Save Target:</strong> <code>50% + P.E. Coma/Death Bonus (up to +30% at P.E. 28+) − 15% (if PI &gt; 50)</code> <em>(clamped <code>5%–95%</code>)</em><br>
+                    <strong>Success (<code>Roll &lt;= Target</code>):</strong> Locks your <code>thresholdLine</code>, grants the Line's <strong>Threshold Trait</strong> + <strong>1 random Apex Mutation</strong>, raises your <code>PA</code> cap to <code>95%</code>, and adds <code>+20 PI</code> (<code>+10</code> stabilized).<br>
+                    <strong>Failure (<code>Roll &gt; Target</code>):</strong> Drops character to <strong>1 HP</strong> across Torso (roll <code>01–05</code> is a Critical Failure alert), inflicts <strong><code>2</code> Detrimental</strong> mutations, and adds <code>+30 PI</code> (<code>+15</code> stabilized).
+                </div>
+
+                <h3>Metabolic Cost (<code>MC</code>) Scaling &amp; Background Ticks</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Total <code>MC</code></th><th>Calorie &amp; Water Burn</th><th>Unfed Starvation Penalty (<code>24h+</code>)</th><th>Daily / Rest Notes</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>0–3</code></td><td><code>1.0×</code> Normal</td><td>None beyond base rules</td><td>Standard human metabolic burn.</td></tr>
+                            <tr><td><code>4–7</code></td><td><code>1.5×</code> Normal</td><td><code>-1</code> Combat, <code>-10%</code> Skills</td><td>Carry an extra meal and canteen per day.</td></tr>
+                            <tr><td><code>8–12</code></td><td><code>2.0×</code> Normal</td><td><code>-2</code> Combat, <code>-20%</code> Skills</td><td><strong>Blocks daily PI decay</strong> whenever calories drop below <code>500</code>!</td></tr>
+                            <tr><td><code>13–18</code></td><td><code>3.0×</code> Normal</td><td><code>-3</code> Combat, <code>-20%</code> Skills, <code>-1</code> APM</td><td>Starving inflicts <strong><code>1d4</code> HP loss/day</strong> and blocks PI decay.</td></tr>
+                            <tr><td><code>19+</code></td><td><code>4.0×</code> Normal</td><td><code>-3</code> Combat, <code>-20%</code> Skills, <code>-1</code> APM</td><td>Starving inflicts <strong><code>2d4</code> HP loss/day</strong> and blocks PI decay.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
                 <ul>
-                    <li><strong>Exact Bonuses &amp; Rolled Dice:</strong> Your <strong>☣️ Project Kuro-Ame — Mutations</strong> panel displays an <strong>Active Mutation Bonuses &amp; Effects</strong> summary plus individual cards for every mutation—including the <strong>exact dice rolled</strong> (e.g. `🎲 1d6 [4] → +4 SPD`), skill/combat/save bonuses, Natural A.R., and rules text.</li>
-                    <li><strong>Active Abilities:</strong> Mutations with active surges (like <em>Adrenal Spark</em>, <em>Second Wind</em>, <em>Adrenal Overdrive</em>, <em>The Zone</em>, <em>Final Spurt</em>, <em>Primal Roar</em>, <em>Corrosive Spit</em>, <em>Necro-Grafting</em>, etc.) appear as clickable buttons with daily use tracking.</li>
+                    <li><strong>Body-Part HP / S.D.C. &amp; Attribute Caps:</strong> Flat mutation <code>sdcBonus</code> and <code>hpBonus</code> distribute proportionally across all 10 body parts (weighted by each part's base max, stacking cleanly with <code>Tough</code>/<code>Flimsy</code>/<code>Frail</code>). Rolled attributes clamp between <code>1</code> and <code>60 + attrCapBonus</code> (64 for Kaguya Threshold).</li>
+                    <li><strong>Active Regeneration &amp; Weekly Hazards:</strong> While fed &amp; hydrated, mutations like <em>Rapid Tissue Knit</em> / <em>Cellular Purity</em> heal <code>1d4</code> per hour and <em>Cellular Reformation</em> heals <code>1d6</code> per minute across damaged limbs. Conversely, <em>Unstable Genome</em> ticks <code>+10 MS</code> every 7 days, <em>Unstable Flesh</em> ticks <code>+10 MS &amp; +5 PI</code> every 7 days, <em>Mild Genetic Decay</em> deals <code>1</code> HP/S.D.C. per day unless kept above 90% calories, and Post-Threshold <em>Genetic Disintegration</em> deals <code>1d4</code> HP/day whenever <code>PI &gt;= 70</code>.</li>
+                </ul>
+
+                <h3>Reading Your Sheet, Gear Locks &amp; Active Surges</h3>
+                <ul>
+                    <li><strong>Exact Bonuses &amp; Rolled Dice:</strong> Your <strong>☣️ Project Kuro-Ame — Mutations</strong> panel displays an <strong>Active Mutation Bonuses &amp; Effects</strong> summary plus individual cards for every mutation—including the <strong>exact dice rolled</strong> (e.g. <code>🎲 1d6 [4] → +4 SPD</code>), skill/combat/save bonuses, Natural A.R., and rules text.</li>
+                    <li><strong>Active Abilities:</strong> Mutations with active surges (like <em>Adrenal Spark</em>, <em>Second Wind</em>, <em>Adrenal Overdrive</em>, <em>The Zone</em>, <em>Final Spurt</em>, <em>Primal Roar</em>, <em>Corrosive Spit</em>, <em>Necro-Grafting</em>, etc.) appear as clickable buttons with daily use tracking and calorie/water deductions.</li>
                     <li><strong>Anatomical Gear Locks &amp; Tailoring (<code>🧵 Mark Tailored</code>):</strong> Claws, hooves, digitigrade legs, tails, chitin shells, giant stature, or tall animal ears block wearing standard off-the-rack 1988 clothes, boots, or closed helmets. Right-click an item and select <strong>🧵 Mark Tailored (Refit for Mutations)</strong> once refitted so you can equip it!</li>
-                    <li><strong>Feed the Metabolism:</strong> Strong mutations burn dramatically more calories and water every hour—always carry extra food and clean water!</li>
                 </ul>
                 <div class="callout tip">
-                    <span class="callout-title">Hidden Biology (Mystery Preservation)</span>
-                    To keep survival horror tense, your underlying genetic saturation, affinity %, and instability readings stay hidden with the GM—pay close attention to physical symptoms, hunger spikes, and GM descriptions! Browse all 320 cataloged traits anytime in the <a href="Project%20Kuro-Ame%20Mutation%20Compendium.html">Project Kuro-Ame Mutation Compendium</a>.
+                    <span class="callout-title">Hidden Sheet Values &amp; Full Catalog</span>
+                    Even though the math above governs your character under the hood, live values for <code>MS</code>, <code>PI</code>, <code>PA</code>, <code>MC</code>, and Stabilizer timers remain visible only to the GM during play. Browse all 320 cataloged mutations anytime in the <a href="Project%20Kuro-Ame%20Mutation%20Compendium.html">Project Kuro-Ame Mutation Compendium</a>.
                 </div>
             </div>
         </section>
@@ -734,7 +805,7 @@ tbody tr:hover { background: var(--accent-soft); }
                 <h2>Dice Roller, Journal, Map of Japan &amp; Shortcuts</h2>
             </div>
             <div class="sec-body">
-                <h3>Chat Dice Commands (`Crypto-Secure Rolls`)</h3>
+                <h3>Chat Dice Commands (<code>Crypto-Secure Rolls</code>)</h3>
                 <ul>
                     <li><strong>Standard Roll:</strong> <code>/r 1d20+4 Strike</code> or <code>/roll 2d6+1d4 Sword Damage</code></li>
                     <li><strong>Percentile Skill Check:</strong> <code>/r 1d100 &lt;= 65 Prowl</code> (also understands <code>d%</code>, <code>1d%</code>, <code>d100</code>)</li>
