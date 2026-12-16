@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tenpenchii: Dark Days Ahead — Player Primer</title>
+<style>
+:root {
+    --bg: #0f161b;
+    --bg-elev: #162028;
+    --bg-card: #1b2730;
+    --bg-sub: #121b22;
+    --line: rgba(255, 255, 255, 0.10);
+    --line-strong: rgba(255, 255, 255, 0.20);
+    --text: #e6edf2;
+    --text-muted: #98aab8;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --crimson: #ef5350;
+    --amber: #fbbf24;
+    --emerald: #34d399;
+    --hanko: #c62828;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --sidebar-w: 292px;
+}
+html[data-theme="light"] {
+    --bg: #f4efe6;
+    --bg-elev: #ebe4d7;
+    --bg-card: #ffffff;
+    --bg-sub: #faf7f2;
+    --line: rgba(34, 28, 22, 0.12);
+    --line-strong: rgba(34, 28, 22, 0.22);
+    --text: #1f1b16;
+    --text-muted: #5c5346;
+    --accent: #0e6f8c;
+    --accent-soft: rgba(14, 111, 140, 0.10);
+    --crimson: #b71c1c;
+    --amber: #b45309;
+    --emerald: #047857;
+    --hanko: #b71c1c;
+    --shadow: 0 6px 20px rgba(31, 27, 22, 0.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    font-size: 15px;
+}
+.layout {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    min-height: 100vh;
+}
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--bg-elev);
+    border-right: 1px solid var(--line);
+    padding: 18px 14px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px 10px;
+    border-bottom: 1px solid var(--line);
+}
+.hanko {
+    width: 36px;
+    height: 36px;
+    border-radius: 7px;
+    background: var(--hanko);
+    color: #fff8e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 19px;
+    box-shadow: inset 0 0 0 2px rgba(255, 248, 225, 0.45);
+    flex-shrink: 0;
+}
+.brand-text b { display: block; font-size: 14px; letter-spacing: 0.02em; }
+.brand-text span { display: block; font-size: 11px; color: var(--text-muted); }
+.sidebar-controls { display: flex; gap: 6px; }
+.search-input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 13px;
+}
+.theme-btn {
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-card);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+.search-status { font-size: 11.5px; color: var(--text-muted); min-height: 16px; }
+.nav-list { display: flex; flex-direction: column; gap: 3px; }
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 12.8px;
+    border-left: 2px solid transparent;
+}
+.nav-link:hover, .nav-link.is-active {
+    background: var(--accent-soft);
+    color: var(--text);
+    border-left-color: var(--accent);
+}
+.nav-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 20px;
+}
+.sidebar-foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+}
+.sidebar-foot a { color: var(--accent); text-decoration: none; }
+.sidebar-foot a:hover { text-decoration: underline; }
+
+.content {
+    padding: 28px clamp(16px, 3vw, 44px) 64px;
+    max-width: 1060px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+.hero {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--hanko);
+    border-radius: 10px;
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+}
+.hero-kicker {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--crimson);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+.hero h1 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 31px); line-height: 1.2; }
+.hero p { margin: 0 0 14px; color: var(--text-muted); max-width: 78ch; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg-sub);
+    border: 1px solid var(--line-strong);
+    font-size: 12px;
+}
+
+.doc-section {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+.doc-section.is-hidden { display: none; }
+.sec-head {
+    background: var(--bg-elev);
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+}
+.sec-num {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+.sec-head h2 { margin: 2px 0 0; font-size: 19px; }
+.sec-body { padding: 18px 22px 22px; }
+.sec-body h3 {
+    margin: 20px 0 8px;
+    font-size: 15.5px;
+    color: var(--accent);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 4px;
+}
+.sec-body h3:first-child { margin-top: 0; }
+.sec-body p { margin: 0 0 10px; }
+
+.narrative-box {
+    background: var(--bg-sub);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--hanko);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-style: italic;
+}
+.narrative-dateline {
+    font-style: normal;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 10px;
+}
+.narrative-box p:last-child { margin-bottom: 0; }
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin: 10px 0 14px;
+}
+.mini-card {
+    background: var(--bg-sub);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+.mini-card b { display: block; margin-bottom: 4px; font-size: 13.5px; color: var(--text); }
+.mini-card p { margin: 0; font-size: 13.2px; color: var(--text-muted); }
+
+.whisper-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 11px;
+    margin: 12px 0 14px;
+}
+.whisper-card {
+    background: var(--bg-sub);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.whisper-tag {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--amber);
+}
+.whisper-quote {
+    margin: 0;
+    font-size: 13.4px;
+    color: var(--text);
+    font-style: italic;
+    line-height: 1.56;
+}
+.whisper-note {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 6px;
+}
+
+.callout {
+    background: var(--bg-sub);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 7px;
+    padding: 11px 14px;
+    margin: 12px 0;
+    font-size: 13.8px;
+}
+.callout.warn { border-left-color: var(--amber); background: rgba(251, 191, 36, 0.08); }
+.callout-title {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.step-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.step-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--bg-sub);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 13px;
+}
+.step-badge {
+    min-width: 78px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 800;
+    font-size: 11.5px;
+    text-align: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+kbd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 1px 0 var(--line-strong);
+}
+
+.mobile-bar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 14px;
+    align-items: center;
+    justify-content: space-between;
+}
+@media (max-width: 920px) {
+    .layout { grid-template-columns: 1fr; }
+    .mobile-bar { display: flex; }
+    .sidebar {
+        position: fixed; left: 0; top: 0; bottom: 0; width: min(300px, 86vw);
+        z-index: 60; transform: translateX(-105%); transition: transform 0.2s ease; box-shadow: var(--shadow);
+    }
+    .sidebar.is-open { transform: translateX(0); }
+    .content { padding: 18px 14px 56px; }
+    .sec-body { padding: 14px 16px; }
+}
+@media print {
+    .sidebar, .mobile-bar { display: none !important; }
+    .layout { display: block; }
+    body { background: #fff; color: #111; font-size: 10.5pt; }
+    .hero, .doc-section, .whisper-card { box-shadow: none; border: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+<div class="mobile-bar">
+    <div style="display:flex;align-items:center;gap:8px;">
+        <div class="hanko" style="width:28px;height:28px;font-size:15px;">天</div>
+        <strong style="font-size:13.5px;">Tenpenchii — Player Primer</strong>
+    </div>
+    <div style="display:flex;gap:6px;">
+        <button type="button" class="theme-btn" id="mobile-theme-btn" title="Toggle theme">☀️</button>
+        <button type="button" class="theme-btn" id="mobile-menu-btn">☰ Contents</button>
+    </div>
+</div>
+
+<div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Player Primer Sections">
+        <div class="brand">
+            <div class="hanko" aria-hidden="true">天</div>
+            <div class="brand-text">
+                <b>Tenpenchii: DDA</b>
+                <span>昭和63年 (1988) Player Primer</span>
+            </div>
+        </div>
+
+        <div class="sidebar-controls">
+            <input type="search" id="guide-search" class="search-input" placeholder="Search primer… ( / )" aria-label="Search player primer">
+            <button type="button" class="theme-btn" id="theme-toggle" title="Toggle Dark / Paper theme">☀️</button>
+        </div>
+        <div class="search-status" id="search-status" aria-live="polite"></div>
+
+        <nav class="nav-list" id="nav-list">
+            <a class="nav-link" href="#sec-1" data-sec="sec-1"><span class="nav-num">01</span><span class="nav-title">Opening Narrative</span></a>
+            <a class="nav-link" href="#sec-2" data-sec="sec-2"><span class="nav-num">02</span><span class="nav-title">About the World &amp; Timeline</span></a>
+            <a class="nav-link" href="#sec-3" data-sec="sec-3"><span class="nav-num">03</span><span class="nav-title">Everyday Life in Showa 63</span></a>
+            <a class="nav-link" href="#sec-4" data-sec="sec-4"><span class="nav-num">04</span><span class="nav-title">Whispers Before Golden Week</span></a>
+        </nav>
+
+        <div class="sidebar-foot">
+            <strong>Player References</strong>
+            <a href="Player%20Guide.html">Player Field Manual &amp; VTT Guide</a>
+            <a href="Project%20Kuro-Ame%20Mutation%20Compendium.html">Mutation Compendium (All 12 Lines)</a>
+            <a href="VTT%20Mechanics%20%26%20Systems%20Guide.html">Complete Systems Guide</a>
+        </div>
+    </aside>
+
+    <main class="content">
+        <header class="hero">
+            <div class="hero-kicker">📻 昭和63年 (1988) · FUKUSHIMA PREFECTURE · PLAYER PRIMER</div>
+            <h1>Tenpenchii: Dark Days Ahead</h1>
+            <p>Your pre-Session 1 briefing for Alternate 1988 Japan (Showa 63). Everything inside this handbook reflects what your character knows—and the rumours you overheard—before stepping out of your mountain retreat on Children's Day.</p>
+            <div class="hero-stats">
+                <span class="stat-pill"><b>Date:</b> May 5, Showa 63 (1988)</span>
+                <span class="stat-pill"><b>Region:</b> Fukushima Prefecture</span>
+                <span class="stat-pill"><b>Era:</b> Late-80s Bubble Japan</span>
+                <span class="stat-pill"><kbd>/</kbd> Quick Search</span>
+            </div>
+        </header>
+
+        <!-- SECTION 1 -->
+        <section class="doc-section" id="sec-1" data-search-title="opening narrative fukushima golden week childrens day may 5 1988 hitou inaka">
+            <div class="sec-head">
+                <span class="sec-num">SECTION 01</span>
+                <h2>Opening Narrative</h2>
+            </div>
+            <div class="sec-body">
+                <div class="narrative-box">
+                    <div class="narrative-dateline">1988, Japan, Fukushima Prefecture</div>
+                    <p>To any of you that watched international news, it looked as though the world was inching closer to burning away in the fires of chaos. Political instability, regional wars, and rising Cold War tensions dominated the globe. From the outside, the world was falling apart—but from inside Japan, it was hard to notice when things at home were blindingly bright.</p>
+                    <p>The economy was exploding with wealth. You and the rest of Japan were experiencing a level of prosperity never before seen in the country's history. It felt inevitable that the Japanese economy would soon become the greatest in the world, a permanent golden age of neon and steel. But beneath this glittering surface, something was deeply wrong.</p>
+                    <p>Youth crime, excessive spending, and political corruption were all on the rise, and as the years dragged on, the cracks only widened. The very wealth that was propelling the nation to ever greater heights was eating away at its foundation. Chasing yen and spending it just as fast as it was printed—that was the new culture of Japan. You lived in a society where wealth had to be flaunted and status had to be bought, leaving a hollow rot at the core of the country you called home.</p>
+                    <p>Just within the last few years had things started to fall apart. Whispers on the sprawling, packed commuter trains. A new strain of "flu" was sweeping through the corporate sectors, causing violent fever dreams and uncharacteristic bouts of blinding rage. Salarymen were suddenly snapping in the streets, attacking colleagues with a feral intensity that the government quietly swept under the rug. The riot police were being deployed with alarming frequency, though the media was instructed to blame it on radical youth gangs and Yakuza turf wars.</p>
+                    <p>Out in the rural prefectures, away from the neon glow of Tokyo and Osaka, things were even stranger. Heavy military transports travelled under the cover of darkness toward classified research facilities heavily funded by shadowy conglomerates. Anomalous weather patterns and unnatural storms gathered over the mountains, and local wildlife was beginning to change, twisting into horrific shapes that defied nature.</p>
+                    <p>Driven to exhaustion by the suffocating pressure and the escalating, unexplainable madness bleeding into everyday life, you tried your hand at a convenience store lottery and won. You packed your things and set off for a long, off-the-grid retreat deep in the mountainous inaka (countryside) to wait out the Golden Week rush. It was the perfect escape for you—an isolated, ageing hitou (hidden hot spring) kilometres away from the nearest town, blissfully free from ringing pagers, buzzing neon, and the frantic 24-hour news cycle. As the dimensional fabric finally tore open across the world, swallowing Tokyo and Osaka in a tide of blood and unnatural horrors, you sat in complete, peaceful ignorance. The world as you knew it ended in a chorus of screams and sirens, but tucked away in the quiet cedar forests, all you felt was a massive storm that raged the night you arrived.</p>
+                    <p>Today is May 5th, Showa 63—Children's Day, and the end of the Golden Week holidays. Millions of people would be packing the bullet trains, crowding the highways, and returning to the cities. It is the busiest travel day of the year.</p>
+                    <p>And it is the day your retreat ends and you return to civilisation. None of you know what is waiting for you when you return. Welcome to the Cataclysm.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section class="doc-section" id="sec-2" data-search-title="about the world japan timeline divergence cold war sdi nasda tsukuba expo reykjavik afghanistan seikan tunnel seto ohashi">
+            <div class="sec-head">
+                <span class="sec-num">SECTION 02</span>
+                <h2>About the World and Japan</h2>
+            </div>
+            <div class="sec-body">
+                <p>For further information about the world and Japan: the world as your characters understand it is largely similar to the real late 1980s. Outside of minor differences—such as a slightly earlier emergence of compact consumer electronics and a steady rise in global violence—daily life feels familiar. Behind closed doors, however, rumours circulate of futurism being made real across Japan, with corporate and government R&amp;D labs working on robotics, miniaturised electronics, and experimental weapons for the JSDF.</p>
+                <p>The decade since 1980 has been coloured by rising geopolitical tensions and rapid technological advancement. Communication between the USA and the USSR is breaking down, proxy wars have flared across the globe, and violent crime is climbing throughout the Western world. If you want to get a feel for the era, look into late-80s Japanese history—or watch some 80s and early-90s anime to soak in the aesthetic.</p>
+
+                <div class="callout warn">
+                    <span class="callout-title">Key Historical Divergence</span>
+                    The single biggest divergence from our own timeline leading up to the Cataclysm is that <strong>Cold War tensions never cooled down in 1986</strong>.
+                </div>
+
+                <h3>Notable Divergences &amp; Recent Milestones (1981–1988)</h3>
+                <ol class="step-list">
+                    <li class="step-item">
+                        <span class="step-badge">1981</span>
+                        <div>The Strategic Defense Initiative (<strong>SDI</strong>) is announced to the world by Ronald Reagan. Later that year, the project announces direct cooperation with private ventures to ensure absolute American security.</div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-badge">1983</span>
+                        <div>The National Space Development Agency of Japan (<strong>NASDA</strong>) officially announces its involvement and partnership with SDI.</div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-badge">1985</span>
+                        <div><em>Tsukuba Expo '85</em> opens in Ibaraki Prefecture to worldwide fanfare. Beneath the public showcase of consumer robotics and giant CRT displays, several major Japanese conglomerates—including the <strong>TOMEN Corporation</strong>—quietly finalise classified defence and biotech partnerships with the government.</div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-badge">1986</span>
+                        <div>The <strong>Reykjavik Summit</strong> between Ronald Reagan and Mikhail Gorbachev ends in acrimonious collapse over SDI. Arms control talks break down completely, pushing Cold War tensions to their highest point since the Cuban Missile Crisis.</div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-badge">1987</span>
+                        <div>In a joint operation with NASDA, NASA launches its first wave of <strong>SDI satellites</strong>. The launches are publicised to the world as a major expansion to GPS.</div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-badge">Early '88</span>
+                        <div>The <strong>USSR</strong> begins a brutal, scorched-earth withdrawal from Afghanistan. The United Nations declares the region a humanitarian crisis as neighbouring nations gun down refugees fleeing across the border.</div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-badge">Mar–Apr '88</span>
+                        <div>Japan celebrates two monumental engineering triumphs in quick succession: the <strong>Seikan Tunnel</strong> (linking Honshu and Hokkaido beneath the Tsugaru Strait) opens on March 13, followed by the <strong>Seto Ohashi Bridge</strong> (linking Honshu and Shikoku across the Seto Inland Sea) on April 10. For the first time in history, all four main Japanese islands are connected by rail.</div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section class="doc-section" id="sec-3" data-search-title="everyday life showa 63 1988 tech gun control konbini bubble economy emperor hirohito payphone pager pokeberu koban">
+            <div class="sec-head">
+                <span class="sec-num">SECTION 03</span>
+                <h2>Everyday Life in Showa 63 (1988)</h2>
+            </div>
+            <div class="sec-body">
+                <p>To help ground your character in the realities of late-1980s Japan before the fall, keep these cultural and practical touchstones in mind:</p>
+                <div class="card-grid">
+                    <div class="mini-card">
+                        <b>📼 Analogue &amp; Cassette-Era Tech</b>
+                        <p>There is no public internet and no smartphones. Everyday communication runs on green NTT payphones (fed with magnetic telephone cards or ¥10 coins), numeric pagers (<em>pokeberu</em>), fax machines, CB/shortwave radios, and chunky briefcase car phones reserved for wealthy executives. Consumer electronics peak at Walkman cassette players, VHS decks, paper road atlases, and Famicom or PC Engine consoles.</p>
+                    </div>
+                    <div class="mini-card">
+                        <b>🚫 Strict Gun Control</b>
+                        <p>Japan has some of the strictest civilian firearm laws on Earth. Most ordinary citizens have never held—or even seen—a real gun. Neighbourhood <em>koban</em> (police box) officers typically carry only five-shot .38 New Nambu revolvers; heavier firepower is confined to JSDF bases, riot police armouries, licensed rural mountain hunters (shotguns and bolt-action rifles), and well-connected Yakuza syndicates.</p>
+                    </div>
+                    <div class="mini-card">
+                        <b>💴 Bubble Excess &amp; Convenience Culture</b>
+                        <p>In the major cities, money flows like water—salarymen wave ¥10,000 notes to hail taxis, neon nightlife districts run until dawn, and 24-hour <em>konbini</em> (7-Eleven, Lawson, FamilyMart) and roadside vending machines are already everywhere, stocked with canned coffee, <em>onigiri</em>, instant ramen, cigarettes, and AA batteries.</p>
+                    </div>
+                    <div class="mini-card">
+                        <b>🏯 The Looming End of an Era</b>
+                        <p>Beneath the glittering optimism of the economic boom hangs a quiet, unspoken unease. Emperor Hirohito is 87 and widely rumoured to be in failing health; after 63 years, the entire nation feels the Showa era is nearing its close, though no one knows what will follow.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section class="doc-section" id="sec-4" data-search-title="whispers before golden week rumours gossip izakaya radio tabloid shinkansen commuter ginza tomen chuo line mount bandai yokosuka mu magazine saga cb radio">
+            <div class="sec-head">
+                <span class="sec-num">SECTION 04</span>
+                <h2>Whispers Before Golden Week</h2>
+            </div>
+            <div class="sec-body">
+                <p>Before you escaped to the mountains, the trains, tabloids, and late-night <em>izakaya</em> were thick with strange chatter. Pick two or three fragments your character personally overheard, read on a crumpled page, or laughed off—nobody can tell what's real anymore, and half of it is probably just Bubble-era nerves.</p>
+
+                <div class="whisper-grid">
+                    <article class="whisper-card">
+                        <span class="whisper-tag">🚕 Late-Night Taxi · Ginza</span>
+                        <p class="whisper-quote">"Mark my words, the whole bubble pops before June. Drove two vice-presidents from Nihonbashi last night—drunk out of their minds, arguing about shredding ledgers and jumping off the roof. One of them tipped me thirty thousand yen just to keep the radio off."</p>
+                        <p class="whisper-note">Everyone in Tokyo swears they know a banker who's quietly buying gold bars.</p>
+                    </article>
+
+                    <article class="whisper-card">
+                        <span class="whisper-tag">🚆 Overheard · Chuo Line Platform</span>
+                        <p class="whisper-quote">"Did you see Takahashi? Dropped out of his chemistry master's last month. Says he moved into some communal warehouse out by Fuji with those barefoot yoga guys in pastel robes. Creeped me out—they were handing out free curry outside the station and talking like the sky's about to catch fire."</p>
+                        <p class="whisper-note">A handful of university clubs have been complaining about aggressive recruiters all spring.</p>
+                    </article>
+
+                    <article class="whisper-card">
+                        <span class="whisper-tag">♨️ Public Bathhouse · Koriyama, Fukushima</span>
+                        <p class="whisper-quote">"My cousin's boy up near Mount Bandai swore a boar the size of a kei truck smashed straight through his cedar shed—hairless, foaming, wouldn't even flinch at a horn. Between that and my nephew in Tokyo biting his section chief over some 'stress fever,' I tell you it's whatever chemicals they're putting in imported beef."</p>
+                        <p class="whisper-note">Local hunters grumble that the mountain game has been acting wrong since winter.</p>
+                    </article>
+
+                    <article class="whisper-card">
+                        <span class="whisper-tag">🍶 Barstool Gossip · Marunouchi Izakaya</span>
+                        <p class="whisper-quote">"Keep your voice down—my brother-in-law does contracting out of Tsukuba. Says TOMEN's been quietly buying up half-dead ski resorts and flooded mine shafts across Tohoku. Claims it's 'cold storage,' yeah right. They're pulling defence-grade prosthetics and walking security rigs out of those basements—"</p>
+                        <p class="whisper-note">His senior manager slapped him on the shoulder and ordered another round of sake before he could finish.</p>
+                    </article>
+
+                    <article class="whisper-card">
+                        <span class="whisper-tag">📖 Mu Occult Monthly · May Issue</span>
+                        <p class="whisper-quote">"DID MANKIND'S IRON SPIKES WAKE THE SEA DRAGON?! Barely weeks after drills pierced the seabed for the Seikan Tunnel and pillars sank into the Seto Inland Sea, fishermen report unnatural magenta lightning and phantom tremors rolling straight out of the mountains..."</p>
+                        <p class="whisper-note">Sold next to UFO paperbacks and horoscope magazines at every station kiosk.</p>
+                    </article>
+
+                    <article class="whisper-card">
+                        <span class="whisper-tag">⚓ Dockside Bar · Yokosuka</span>
+                        <p class="whisper-quote">"Something spooked the Americans. Half the bar cleared out at 11 PM when their shore patrol came through yanking liberty passes. Two destroyers slipped harbour running dark before dawn, and my mate on Okinawa says the runways haven't gone quiet since Tuesday."</p>
+                        <p class="whisper-note">Anti-base protesters handed out leaflets blaming another unannounced Pacific fleet exercise.</p>
+                    </article>
+
+                    <article class="whisper-card">
+                        <span class="whisper-tag">📰 Tokyo Sports · April 28 Edition</span>
+                        <p class="whisper-quote">"YAKUZA SENGOKU COSPLAY?! Police in Osaka and Niigata baffled after raids turn up crates of rusted Russian handguns alongside museum-grade samurai plates! With land-flipping yen pouring out of their pockets, Kansai bosses seem determined to fight their turf wars like feudal warlords."</p>
+                        <p class="whisper-note">Buried right beside baseball box scores and racehorse tips.</p>
+                    </article>
+
+                    <article class="whisper-card">
+                        <span class="whisper-tag">☕ Kissaten Chatter · Coastal Fukushima</span>
+                        <p class="whisper-quote">"I'm telling you, they're hiding a coolant leak at one of the coastal plants until Golden Week tourism blows over. Either that, or it's like the union boys in Toyama say—a North Korean spy sub ran aground in the fog and the government doesn't want a panic."</p>
+                        <p class="whisper-note">No two people can agree on which story is the cover-up for the other.</p>
+                    </article>
+
+                    <article class="whisper-card">
+                        <span class="whisper-tag">📄 Glossy Flyer · Shinkansen Seat Pocket</span>
+                        <p class="whisper-quote">"ARE YOU READY TO SHED THE OLD HUMAN SHELL? Join the former trading-house prodigy who walked away from billions to unlock the next stage of human evolution! Free introductory lecture, private mountain retreat opportunities, and corporate-tier spiritual wellness—reserve your seat today!"</p>
+                        <p class="whisper-note">Printed on expensive gold-embossed cardstock; smells faintly of cologne and new ink.</p>
+                    </article>
+
+                    <article class="whisper-card">
+                        <span class="whisper-tag">📡 CB Channel 9 · Tohoku Expressway</span>
+                        <p class="whisper-quote">"Watch the northbound lanes past Sendai—fourth JSDF flatbed convoy tonight, all tarped over, heading straight for Aomori. Guy I run timber with out of Nemuro swears the fishing boats keep catching grey Soviet silhouettes sitting just outside the fog line. Feels like '62 all over again."</p>
+                        <p class="whisper-note">NHK Evening News mentioned only "scheduled spring readiness drills in northern Hokkaido."</p>
+                    </article>
+
+                    <article class="whisper-card">
+                        <span class="whisper-tag">📻 AM 1242 · 02:14 AM Call-In (Fukuoka)</span>
+                        <p class="whisper-quote">"I'm not drunk, man, I'm on the Nagasaki run! Three silver plates, dead silent, hanging right over the Saga rice paddies—and then these white needles dropped straight out of the stars and clipped one! Thing went down behind the hills without a single boom—"</p>
+                        <p class="whisper-note">The DJ chuckled about too much Boss canned coffee, blamed NASDA's new GPS satellites, and faded into a City Pop track.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+(function () {
+    'use strict';
+    const root = document.documentElement;
+    const sidebar = document.getElementById('sidebar');
+    const searchInput = document.getElementById('guide-search');
+    const searchStatus = document.getElementById('search-status');
+    const themeBtns = [document.getElementById('theme-toggle'), document.getElementById('mobile-theme-btn')].filter(Boolean);
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const sections = Array.from(document.querySelectorAll('.doc-section'));
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+
+    function applyTheme(theme) {
+        root.dataset.theme = theme;
+        themeBtns.forEach(b => { b.textContent = theme === 'dark' ? '☀️' : '🌙'; });
+        try { localStorage.setItem('ttrpg_guide_theme', theme); } catch (e) {}
+    }
+    try {
+        const saved = localStorage.getItem('ttrpg_guide_theme');
+        if (saved === 'light' || saved === 'dark') applyTheme(saved);
+    } catch (e) {}
+    themeBtns.forEach(b => b.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark')));
+
+    if (mobileMenuBtn && sidebar) {
+        mobileMenuBtn.addEventListener('click', () => sidebar.classList.toggle('is-open'));
+        navLinks.forEach(a => a.addEventListener('click', () => sidebar.classList.remove('is-open')));
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            const q = searchInput.value.trim().toLowerCase();
+            let shown = 0;
+            sections.forEach(sec => {
+                const hit = !q || sec.textContent.toLowerCase().includes(q) || (sec.dataset.searchTitle || '').includes(q);
+                sec.classList.toggle('is-hidden', !hit);
+                if (hit) shown++;
+            });
+            navLinks.forEach(link => {
+                const target = document.getElementById(link.dataset.sec);
+                link.style.display = (target && !target.classList.contains('is-hidden')) ? '' : 'none';
+            });
+            if (searchStatus) {
+                searchStatus.textContent = q ? `${shown} of ${sections.length} sections match "${searchInput.value.trim()}"` : '';
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.activeElement !== searchInput && !e.ctrlKey && !e.metaKey) {
+                e.preventDefault();
+                searchInput.focus();
+            } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+                searchInput.value = '';
+                searchInput.dispatchEvent(new Event('input'));
+                searchInput.blur();
+            }
+        });
+    }
+
+    if ('IntersectionObserver' in window) {
+        const linkById = new Map(navLinks.map(a => [a.dataset.sec, a]));
+        const obs = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(a => a.classList.remove('is-active'));
+                    const active = linkById.get(entry.target.id);
+                    if (active) active.classList.add('is-active');
+                }
+            }
+        }, { rootMargin: '-15% 0px -70% 0px', threshold: 0.01 });
+        sections.forEach(s => obs.observe(s));
+    }
+})();
+</script>
+</body>
+</html>
