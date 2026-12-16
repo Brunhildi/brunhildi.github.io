@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1988 Survival TTRPG VTT — Complete Mechanics &amp; Systems Guide</title>
+<style>
+:root {
+    --bg: #0f161b;
+    --bg-elev: #162028;
+    --bg-card: #1b2730;
+    --bg-code: #0c1216;
+    --line: rgba(255, 255, 255, 0.10);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --text: #e6edf2;
+    --text-muted: #98aab8;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --crimson: #e53935;
+    --amber: #f59e0b;
+    --emerald: #34d399;
+    --hanko: #c62828;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --radius: 10px;
+    --sidebar-w: 292px;
+}
+html[data-theme="light"] {
+    --bg: #f4efe6;
+    --bg-elev: #ebe4d7;
+    --bg-card: #ffffff;
+    --bg-code: #efeae0;
+    --line: rgba(34, 28, 22, 0.12);
+    --line-strong: rgba(34, 28, 22, 0.22);
+    --text: #1f1b16;
+    --text-muted: #5c5346;
+    --accent: #0e6f8c;
+    --accent-soft: rgba(14, 111, 140, 0.11);
+    --crimson: #b71c1c;
+    --amber: #b45309;
+    --emerald: #047857;
+    --hanko: #b71c1c;
+    --shadow: 0 6px 20px rgba(31, 27, 22, 0.08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15px;
+}
+
+/* Layout */
+.layout {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--bg-elev);
+    border-right: 1px solid var(--line);
+    padding: 18px 14px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px 10px;
+    border-bottom: 1px solid var(--line);
+}
+.hanko {
+    width: 36px;
+    height: 36px;
+    border-radius: 7px;
+    background: var(--hanko);
+    color: #fff8e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 19px;
+    letter-spacing: 0;
+    box-shadow: inset 0 0 0 2px rgba(255, 248, 225, 0.45);
+    flex-shrink: 0;
+}
+.brand-text b {
+    display: block;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+}
+.brand-text span {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.sidebar-controls {
+    display: flex;
+    gap: 6px;
+}
+.search-input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+}
+.search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.theme-btn {
+    padding: 7px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-card);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+.theme-btn:hover {
+    border-color: var(--accent);
+}
+
+.search-status {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    padding: 0 4px;
+    min-height: 16px;
+}
+
+.nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.nav-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 9px;
+    border-radius: 7px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    line-height: 1.35;
+    transition: background 0.14s, color 0.14s;
+}
+.nav-link:hover {
+    background: var(--accent-soft);
+    color: var(--text);
+}
+.nav-link.is-active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+}
+.nav-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    opacity: 0.72;
+    padding-top: 1px;
+    flex-shrink: 0;
+}
+.sidebar-foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.sidebar-foot a {
+    color: var(--accent);
+    text-decoration: none;
+}
+.sidebar-foot a:hover { text-decoration: underline; }
+
+/* Main Content */
+.content {
+    padding: 32px clamp(20px, 4vw, 56px) 72px;
+    max-width: 1020px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Hero Banner */
+.hero {
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-elev) 100%);
+    border: 1px solid var(--line-strong);
+    border-left: 5px solid var(--crimson);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+}
+.hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 8px;
+}
+.hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+.hero p {
+    margin: 0 0 16px;
+    color: var(--text-muted);
+    max-width: 72ch;
+}
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+}
+.stat-pill b { color: var(--accent); }
+
+/* Sections */
+.doc-section {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 20px;
+}
+.doc-section.is-hidden {
+    display: none;
+}
+.sec-head {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+}
+.sec-num {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 3px;
+}
+.sec-head h2 {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.3;
+}
+.sec-body h3 {
+    margin: 22px 0 8px;
+    font-size: 15.5px;
+    color: var(--amber);
+    letter-spacing: 0.01em;
+}
+.sec-body h3:first-child { margin-top: 2px; }
+.sec-body p { margin: 0 0 12px; }
+.sec-body ul, .sec-body ol {
+    margin: 0 0 14px;
+    padding-left: 22px;
+}
+.sec-body li { margin-bottom: 6px; }
+.sec-body li > ul { margin-top: 6px; margin-bottom: 6px; }
+.sec-body strong { color: var(--text); font-weight: 650; }
+
+code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--bg-code);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    color: var(--accent);
+}
+kbd {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 2px 0 var(--line-strong);
+    color: var(--text);
+}
+
+/* Tables */
+.table-wrap {
+    overflow-x: auto;
+    margin: 12px 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+thead th {
+    background: var(--bg-elev);
+    color: var(--text);
+    font-weight: 700;
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line-strong);
+    white-space: nowrap;
+}
+tbody td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--accent-soft); }
+
+/* Mobile header */
+.mobile-bar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 14px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+@media (max-width: 920px) {
+    .layout { grid-template-columns: 1fr; }
+    .mobile-bar { display: flex; }
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: min(300px, 86vw);
+        z-index: 60;
+        transform: translateX(-105%);
+        transition: transform 0.2s ease;
+        box-shadow: var(--shadow);
+    }
+    .sidebar.is-open { transform: translateX(0); }
+    .content { padding: 18px 14px 56px; }
+    .doc-section { padding: 18px 16px; }
+}
+
+/* Print / PDF */
+@media print {
+    .sidebar, .mobile-bar { display: none !important; }
+    .layout { display: block; }
+    body { background: #fff; color: #111; font-size: 11pt; }
+    .hero, .doc-section {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+</style>
+</head>
+<body>
+<div class="mobile-bar">
+    <div style="display:flex;align-items:center;gap:8px;">
+        <div class="hanko" style="width:28px;height:28px;font-size:15px;">昭</div>
+        <strong style="font-size:13.5px;">1988 VTT Field Manual</strong>
+    </div>
+    <div style="display:flex;gap:6px;">
+        <button type="button" class="theme-btn" id="mobile-theme-btn" title="Toggle theme">☀️</button>
+        <button type="button" class="theme-btn" id="mobile-menu-btn">☰ Contents</button>
+    </div>
+</div>
+
+<div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Guide sections">
+        <div class="brand">
+            <div class="hanko" aria-hidden="true">昭</div>
+            <div class="brand-text">
+                <b>TTRPG VTT Engine</b>
+                <span>昭和63年 (1988) Systems Guide</span>
+            </div>
+        </div>
+
+        <div class="sidebar-controls">
+            <input type="search" id="guide-search" class="search-input" placeholder="Search rules… ( / )" aria-label="Search guide">
+            <button type="button" class="theme-btn" id="theme-toggle" title="Toggle Dark / Paper theme">☀️</button>
+        </div>
+        <div class="search-status" id="search-status" aria-live="polite"></div>
+
+        <nav class="nav-list" id="nav-list">
+            <a class="nav-link" href="#sec-1-core-architecture-roles-in-game-clock" data-sec="sec-1-core-architecture-roles-in-game-clock"><span class="nav-num">01</span><span class="nav-title">Core Architecture, Roles &amp; In-Game Clock</span></a>
+<a class="nav-link" href="#sec-2-character-sheet-palladium-rules" data-sec="sec-2-character-sheet-palladium-rules"><span class="nav-num">02</span><span class="nav-title">Character Sheet &amp; Palladium Rules</span></a>
+<a class="nav-link" href="#sec-3-inventory-containers-layered-armour" data-sec="sec-3-inventory-containers-layered-armour"><span class="nav-num">03</span><span class="nav-title">Inventory, Containers &amp; Layered Armour</span></a>
+<a class="nav-link" href="#sec-4-survival-sleepfatigue-spoilage-medical-care" data-sec="sec-4-survival-sleepfatigue-spoilage-medical-care"><span class="nav-num">04</span><span class="nav-title">Survival, Sleep/Fatigue, Spoilage &amp; Medical Care</span></a>
+<a class="nav-link" href="#sec-5-light-sources-batteryfuel-burn-clock-linked-ambient-light" data-sec="sec-5-light-sources-batteryfuel-burn-clock-linked-ambient-light"><span class="nav-num">05</span><span class="nav-title">Light Sources, Battery/Fuel Burn &amp; Clock-Linked Ambient Light</span></a>
+<a class="nav-link" href="#sec-6-tactical-combat-engine" data-sec="sec-6-tactical-combat-engine"><span class="nav-num">06</span><span class="nav-title">Tactical Combat Engine</span></a>
+<a class="nav-link" href="#sec-7-zombie-grab-swarming-bite-infection-corpse-pulverization" data-sec="sec-7-zombie-grab-swarming-bite-infection-corpse-pulverization"><span class="nav-num">07</span><span class="nav-title">Zombie Grab, Swarming, Bite Infection &amp; Corpse Pulverization</span></a>
+<a class="nav-link" href="#sec-8-firearm-attachments-fouling-deployable-traps-distractions" data-sec="sec-8-firearm-attachments-fouling-deployable-traps-distractions"><span class="nav-num">08</span><span class="nav-title">Firearm Attachments, Fouling &amp; Deployable Traps / Distractions</span></a>
+<a class="nav-link" href="#sec-9-zombie-ai-stealth-prowl-weather-barricades" data-sec="sec-9-zombie-ai-stealth-prowl-weather-barricades"><span class="nav-num">09</span><span class="nav-title">Zombie AI, Stealth (Prowl), Weather &amp; Barricades</span></a>
+<a class="nav-link" href="#sec-10-tactical-exploration-map-1988-archetypes-shortcuts" data-sec="sec-10-tactical-exploration-map-1988-archetypes-shortcuts"><span class="nav-num">10</span><span class="nav-title">Tactical Exploration Map, 1988 Archetypes &amp; Shortcuts</span></a>
+<a class="nav-link" href="#sec-11-loot-generator-blueprint-library-crafting" data-sec="sec-11-loot-generator-blueprint-library-crafting"><span class="nav-num">11</span><span class="nav-title">Loot Generator, Blueprint Library &amp; Crafting</span></a>
+<a class="nav-link" href="#sec-12-gm-panel-1988-handouts-nhk-broadcasts-map-of-japan-dice-roller" data-sec="sec-12-gm-panel-1988-handouts-nhk-broadcasts-map-of-japan-dice-roller"><span class="nav-num">12</span><span class="nav-title">GM Panel, 1988 Handouts / NHK Broadcasts, Map of Japan &amp; Dice Roller</span></a>
+<a class="nav-link" href="#sec-13-character-trait-system-75-traits" data-sec="sec-13-character-trait-system-75-traits"><span class="nav-num">13</span><span class="nav-title">Character Trait System (75 Traits)</span></a>
+<a class="nav-link" href="#sec-14-project-kuro-ame-genetic-mutation-cellular-restructuring" data-sec="sec-14-project-kuro-ame-genetic-mutation-cellular-restructuring"><span class="nav-num">14</span><span class="nav-title">Project Kuro-Ame — Genetic Mutation &amp; Cellular Restructuring</span></a>
+        </nav>
+
+        <div class="sidebar-foot">
+            <strong>Related Docs</strong>
+            <a href="BLUEPRINT_CREATION_AND_IMPORT.md">Blueprint Creation &amp; Import</a>
+            <a href="NPC_ZOMBIE_GEAR_LOADOUTS.md">NPC &amp; Zombie Gear Loadouts</a>
+            <a href="GEMINI_STATBLOCK_GUIDE.md">Creature &amp; NPC Statblocks</a>
+            <a href="MUTATION_JSON_IMPORT_GUIDE.md">Mutation JSON Import Guide</a>
+            <a href="AI_MUTATION_DESIGN_GUIDE.md">AI Mutation Design Guide</a>
+            <a href="Item_Database.md">1988 Master Item Database</a>
+        </div>
+    </aside>
+
+    <main class="content">
+        <header class="hero">
+            <div class="hero-kicker">🚨 昭和63年 · 1988 JAPAN SURVIVAL VTT · PLAYER &amp; GM MANUAL</div>
+            <h1>Complete Mechanics &amp; Systems Guide</h1>
+            <p>Full rules reference for the <strong>TTRPG VTT Engine</strong> — combining Palladium <em>Dead Reign</em> / <em>CCW</em> combat &amp; character rules with CDDA-inspired 1988 survival, dynamic lighting, zombie AI, procedural Japanese locations, and live emergency broadcasts.</p>
+            <div class="hero-stats">
+                <span class="stat-pill"><b>14</b> Core Systems</span>
+                <span class="stat-pill"><b>75</b> Character Traits</span>
+                <span class="stat-pill"><b>12</b> Mutation Lines · <b>320</b> Mutations</span>
+                <span class="stat-pill"><b>19</b> Japanese Archetypes</span>
+                <span class="stat-pill"><b>8</b> Armour Slots · <b>10</b> Body Parts</span>
+                <span class="stat-pill"><b>1988</b> Showa-63 Clock</span>
+            </div>
+        </header>
+
+        <section class="doc-section" id="sec-1-core-architecture-roles-in-game-clock" data-search-title="core architecture, roles &amp; in-game clock">
+        <div class="sec-head">
+            <span class="sec-num">SECTION 01</span>
+            <h2>Core Architecture, Roles &amp; In-Game Clock</h2>
+        </div>
+        <div class="sec-body">
+            <h3>Roles &amp; Navigation</h3>
+<ul>
+<li><strong>Players</strong> see: <strong>Characters</strong>, <strong>Shared storage</strong> (party pools, hideouts, vehicles), <strong>Journal &amp; Broadcasts</strong>, <strong>Map</strong> (Interactive Map of Japan), <strong>Tactical</strong> (Vector Combat/Exploration Map), and the collapsible <strong>Chat</strong> dock.</li>
+<li><strong>Game Master (DM)</strong> sees: <strong>Table</strong> (clock, world infrastructure, online users, shared pools), <strong>GM panel</strong> (strictly private timers &amp; notes), <strong>Handouts &amp; EWS</strong>, <strong>Players</strong> (all sheets &amp; inventories), <strong>Map</strong>, <strong>Tactical</strong>, <strong>Blueprints</strong> (library + loot generator/tagger), <strong>Loot and crafting</strong>, <strong>Action history</strong>, and <strong>Chat</strong>.</li>
+<li><strong>Real-Time Sync</strong>: Changes synchronize live over Socket.IO rooms (<code>auth</code>, <code>admin</code>, <code>user:&lt;id&gt;</code>). Inventory writes carry <code>X-Base-Version</code> headers so simultaneous edits merge cleanly instead of silently overwriting other players.</li>
+<li><strong>Global Command Palette (<kbd>Ctrl+K</kbd> / <kbd>Cmd+K</kbd>) &amp; Context Menus</strong>: Press <kbd>Ctrl+K</kbd> (<kbd>Cmd+K</kbd> on macOS) from anywhere to fuzzy-search views, quick time-skips, dice actions, and GM utilities. Right-clicking items or tactical entities opens contextual action menus.</li>
+</ul>
+<h3>1988 Showa-Era Game Clock</h3>
+<ul>
+<li>The campaign clock begins on <strong>January 1, 1988 (<code>昭和63年01月01日 00:00</code>)</strong> and counts in continuous <strong>in-game minutes</strong>.</li>
+<li>The top-bar 7-segment LCD automatically formats the Japanese era (<code>昭和63年</code> in 1988, rolling over to <code>平成元年</code> on January 8, 1989) and time-of-day kanji (<code>朝</code> / <code>昼</code> / <code>夕</code> / <code>夜</code>).</li>
+<li>Advancing time (<strong>Pass time</strong> or quick buttons <code>+10m</code>, <code>+30m</code>, <code>+1h</code>, <code>+4h</code>, <code>+8h</code>, <code>+1d</code>) ticks:</li>
+<li>Character calories, hydration, fatigue, sleep debt, sickness, untreated bleeding, and natural SDC/HP healing.</li>
+<li>Perishable food spoilage (affected by electrical grid power &amp; containers).</li>
+<li>Active equipped light battery/fuel consumption (players, NPCs, and weapon-mounted lights).</li>
+<li>Deployed flare/distraction expiration and optional downed-zombie corpse revivals.</li>
+<li>Clock-linked tactical ambient lighting (when enabled).</li>
+<li>Mutation <strong>Cellular Restructuring</strong> / <strong>Chrysalis</strong> timers (holding as Ready without auto-rolling), daily <strong>PI</strong> decay, 7-day <code>Unstable Genome</code> / <code>Unstable Flesh</code> ticks, <code>Mild Genetic Decay</code>, <code>Genetic Disintegration</code>, MC <code>13+</code> starvation HP loss, and daily <code>Pyromaniac</code> urges.</li>
+<li>Private GM timers (which can halt time advance at their exact finish minute).</li>
+</ul>
+        </div>
+    </section>
+<section class="doc-section" id="sec-2-character-sheet-palladium-rules" data-search-title="character sheet &amp; palladium rules">
+        <div class="sec-head">
+            <span class="sec-num">SECTION 02</span>
+            <h2>Character Sheet &amp; Palladium Rules</h2>
+        </div>
+        <div class="sec-body">
+            <h3>Core Attributes &amp; Derived Bonuses</h3>
+<p>Characters use the 8 standard Palladium attributes (<code>1–60</code>, default <code>10</code>), with bonuses starting at score <code>16+</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Attribute</th>
+<th style="text-align: left;">Derived Effect (at <code>16+</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>I.Q.</strong> (Intelligence)</td>
+<td style="text-align: left;"><code>+(IQ - 14)%</code> one-time bonus to all skills (when <code>useIqBonus</code> is enabled).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>M.E.</strong> (Mental Endurance)</td>
+<td style="text-align: left;"><code>+floor((ME - 14) / 2)</code> to Save vs. Psionics &amp; Insanity.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>M.A.</strong> (Mental Affinity)</td>
+<td style="text-align: left;">Trust / Intimidate <code>%</code> (<code>40%</code> at 16 up to <code>97%</code> at 30, cap <code>98%</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>P.S.</strong> (Physical Strength)</td>
+<td style="text-align: left;"><code>+(PS - 15)</code> melee damage bonus. Carry capacity: <code>PS × 4.5 kg</code> (PS ≤ 16) or <code>PS × 9.0 kg</code> (PS ≥ 17); lift capacity is <code>2×</code> carry.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>P.P.</strong> (Physical Prowess)</td>
+<td style="text-align: left;"><code>+floor((PP - 14) / 2)</code> to <strong>Strike</strong>, <strong>Parry</strong>, <strong>Dodge</strong>, and <strong>Initiative</strong>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>P.E.</strong> (Physical Endurance)</td>
+<td style="text-align: left;"><code>+floor((PE - 14) / 2)</code> to <strong>Save vs. Poison / Disease / Infection</strong> and Coma/Death <code>%</code> bonus (<code>+4%</code> at 16 to <code>+30%</code> at 30). <code>PE &gt;= 16</code> also grants <code>1.35×</code> natural recovery speed.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>P.B.</strong> (Physical Beauty)</td>
+<td style="text-align: left;">Charm / Impress <code>%</code> (<code>30%</code> at 16 up to <code>92%</code> at 30, cap <code>98%</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Spd</strong> (Speed)</td>
+<td style="text-align: left;"><code>Spd × 4.57 m</code> per 15-second melee round (<code>~Spd × 1.1 km/h</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Hand-to-Hand Styles &amp; Weapon Proficiencies</h3>
+<ul>
+<li><strong>5 Hand-to-Hand Styles</strong>: <code>None (Untrained)</code> (2 attacks), <code>Basic</code>, <code>Expert</code>, <code>Martial Arts</code>, and <code>Assassin</code> (4 base attacks, scaling attacks, strike, parry, dodge, roll, pull, and melee damage by level <code>1–15</code>). Training in any style other than <code>None</code> enables <strong>Auto-Parry</strong> (parrying melee attacks costs <code>0</code> actions).</li>
+<li><strong>13 Weapon Proficiency (W.P.) Groups</strong>: Modern (<code>Handgun</code>, <code>Revolver</code>, <code>Rifle</code>, <code>Shotgun</code>, <code>SMG</code>, <code>Heavy/MG</code>, <code>Archery</code>) and Melee (<code>Knife</code>, <code>Blunt</code>, <code>Sword</code>, <code>Axe</code>, <code>Polearm</code>, <code>Chain</code>). Matched weapon proficiencies automatically apply their aimed, burst, strike, and parry bonuses in tactical combat.</li>
+<li><strong>Percentile Skills</strong>: Calculated as <code>base + (level - 1) × perLevel + IQ bonus + misc</code>, capped at <strong>98%</strong>. Mobility skills (<code>Prowl</code>, <code>Stealth</code>, <code>Acrobatics</code>, <code>Gymnastics</code>, <code>Climb</code>, <code>Swim</code>, <code>Palming</code>, <code>Pick Pocket</code>, <code>Escape Artist</code>) also take active encumbrance, fatigue, and worn-armour penalties.</li>
+</ul>
+<h3>Encumbrance, Survival &amp; Limb-Crippling Penalties</h3>
+<p>Penalties stack automatically into combat rolls, skill checks, and movement speed:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: center;">Speed Mult</th>
+<th style="text-align: center;">Strike / Parry / Dodge</th>
+<th style="text-align: center;">Skill Penalty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Medium Load</strong> (<code>&gt; 50%</code> Carry)</td>
+<td style="text-align: center;"><code>0.90×</code></td>
+<td style="text-align: center;"><code>-1</code></td>
+<td style="text-align: center;"><code>0%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Heavy Load</strong> (<code>&gt; 75%</code> Carry)</td>
+<td style="text-align: center;"><code>0.75×</code></td>
+<td style="text-align: center;"><code>-2</code></td>
+<td style="text-align: center;"><code>-15%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Over-Encumbered</strong> (<code>&gt; 100%</code> Carry)</td>
+<td style="text-align: center;"><code>0.50×</code></td>
+<td style="text-align: center;"><code>-4</code></td>
+<td style="text-align: center;"><code>-30%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tired</strong> (<code>Fatigue 50–69</code>)</td>
+<td style="text-align: center;"><code>1.00×</code></td>
+<td style="text-align: center;"><code>-1</code></td>
+<td style="text-align: center;"><code>-5%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fatigued</strong> (<code>Fatigue 70–89</code>)</td>
+<td style="text-align: center;"><code>0.85×</code></td>
+<td style="text-align: center;"><code>-2</code></td>
+<td style="text-align: center;"><code>-15%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Exhausted</strong> (<code>Fatigue 90–100</code>)</td>
+<td style="text-align: center;"><code>0.65×</code></td>
+<td style="text-align: center;"><code>-3</code></td>
+<td style="text-align: center;"><code>-25%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dehydrated</strong> / <strong>Severe (24h+)</strong></td>
+<td style="text-align: center;"><code>1.00×</code> / <code>0.75×</code></td>
+<td style="text-align: center;"><code>-1</code> / <code>-3</code></td>
+<td style="text-align: center;"><code>-10%</code> / <code>-25%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Starving</strong> / <strong>Severe (72h+)</strong></td>
+<td style="text-align: center;"><code>1.00×</code> / <code>0.75×</code></td>
+<td style="text-align: center;"><code>-1</code> / <code>-3</code></td>
+<td style="text-align: center;"><code>-10%</code> / <code>-25%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sick / Food Poisoning</strong></td>
+<td style="text-align: center;"><code>0.85×</code></td>
+<td style="text-align: center;"><code>-2</code></td>
+<td style="text-align: center;"><code>-15%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>1 Crippled Leg/Foot</strong> (Unsplinted / Splinted)</td>
+<td style="text-align: center;"><code>0.50×</code> / <code>0.75×</code></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2+ Crippled Legs/Feet</strong> (Unsplinted / Splinted)</td>
+<td style="text-align: center;"><code>0.25×</code> / <code>0.50×</code></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Crippled Arm/Hand</strong> (per limb, cap <code>-4</code> / <code>-20%</code>)</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><code>-2</code> (<code>-1</code> splinted)</td>
+<td style="text-align: center;"><code>-10%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Worn Armour Penalties</strong></td>
+<td style="text-align: center;">up to <code>-70%</code></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">Prowl up to <code>-80%</code></td>
+</tr>
+</tbody>
+</table></div>
+        </div>
+    </section>
+<section class="doc-section" id="sec-3-inventory-containers-layered-armour" data-search-title="inventory, containers &amp; layered armour">
+        <div class="sec-head">
+            <span class="sec-num">SECTION 03</span>
+            <h2>Inventory, Containers &amp; Layered Armour</h2>
+        </div>
+        <div class="sec-body">
+            <h3>Item Types &amp; Nested Containers</h3>
+<ul>
+<li>Supported types: <code>general</code>, <code>consumable</code>, <code>container</code>, <code>firearm</code>, <code>magazine</code>, <code>ammo</code>, <code>attachment</code>, <code>key</code>, <code>clothing</code>.</li>
+<li><strong>Container Volume Rules</strong>:</li>
+<li><strong>Rigid containers</strong> (ammo cans, hard cases, tins) occupy their own fixed volume; contents inside do not expand the parent's exterior volume.</li>
+<li><strong>Flexible containers</strong> (backpacks, duffel bags, pockets) add their contents' volume to their parent's volume.</li>
+<li><strong>Clothing with <code>max_volume &gt; 0</code></strong> acts as wearable pocket storage.</li>
+<li><strong>Multi-Select &amp; Atomic Transfers</strong>: Select multiple items to move or drop them across characters, party pools, vehicles, and loot pools in a single atomic transaction.</li>
+</ul>
+<h3>8-Slot Paper Doll &amp; Worn-Order Armour</h3>
+<ul>
+<li><strong>Worn Slots</strong>: <code>Head</code>, <code>Face</code>, <code>Arms</code>, <code>Torso</code>, <code>Back</code>, <code>Hands</code>, <code>Legs</code>, <code>Feet</code>.</li>
+<li><strong>Body Parts (10 locations)</strong>: <code>Head</code> (<code>15 HP / 20 SDC</code>), <code>Torso</code> (<code>30 HP / 40 SDC</code>), <code>Left/Right Arm</code> (<code>12 / 15</code>), <code>Left/Right Hand</code> (<code>5 / 8</code>), <code>Left/Right Leg</code> (<code>15 / 20</code>), <code>Left/Right Foot</code> (<code>6 / 10</code>).</li>
+<li><strong>Worn Order (No Layer Field)</strong>: Multiple clothing/armour pieces can share a slot. The <strong>later</strong> an item appears in worn order, the <strong>further out</strong> it is. Use the paper-doll arrows to reorder layers.</li>
+<li><strong>Damage Routing</strong>:</li>
+<li>Incoming damage to a body part hits worn armour <strong>outermost first</strong>, depleting <code>armour_cur</code> (Armour SDC) before spilling into natural <strong>SDC</strong> and then <strong>HP</strong>.</li>
+<li>Armour carries optional <strong>A.R.</strong> (<code>0–20</code>), <strong>P.V.</strong> (Penetration Value rating <code>0–7</code>), <strong>Prowl Penalty</strong> (cap <code>-80%</code>), and <strong>Speed Penalty</strong> (cap <code>-70%</code>).</li>
+<li>Plain clothing (<code>armour_sdc = 0</code>) absorbs no damage. When a piece's Armour SDC drops to <code>0</code>, its effective AR drops to <code>0</code> until repaired by the GM.</li>
+</ul>
+        </div>
+    </section>
+<section class="doc-section" id="sec-4-survival-sleepfatigue-spoilage-medical-care" data-search-title="survival, sleep/fatigue, spoilage &amp; medical care">
+        <div class="sec-head">
+            <span class="sec-num">SECTION 04</span>
+            <h2>Survival, Sleep/Fatigue, Spoilage &amp; Medical Care</h2>
+        </div>
+        <div class="sec-body">
+            <h3>Exertion Levels &amp; Burn Rates</h3>
+<p>Each character selects an exertion state (with customizable per-character rates):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Exertion Level</th>
+<th style="text-align: center;">Default Calories / hr</th>
+<th style="text-align: center;">Default Hydration / hr</th>
+<th style="text-align: center;">Fatigue Change / hr</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>sleeping</code></strong></td>
+<td style="text-align: center;"><code>55</code></td>
+<td style="text-align: center;"><code>50</code></td>
+<td style="text-align: center;"><code>-12.5</code> (also clears <code>2×</code> sleep debt)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>resting</code></strong></td>
+<td style="text-align: center;"><code>80</code></td>
+<td style="text-align: center;"><code>80</code></td>
+<td style="text-align: center;"><code>-3.0</code> (down to floor <code>20</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>normal</code></strong></td>
+<td style="text-align: center;"><code>200</code></td>
+<td style="text-align: center;"><code>200</code></td>
+<td style="text-align: center;"><code>+4.5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>high</code></strong></td>
+<td style="text-align: center;"><code>500</code></td>
+<td style="text-align: center;"><code>600</code></td>
+<td style="text-align: center;"><code>+10.0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>extreme</code></strong></td>
+<td style="text-align: center;"><code>1000</code></td>
+<td style="text-align: center;"><code>1250</code></td>
+<td style="text-align: center;"><code>+20.0</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Being awake at <code>Fatigue &gt;= 80</code> accumulates <strong>Sleep Debt</strong> (<code>+1 min/min</code>).</li>
+<li>Active limb infections add <code>+2.0 fatigue/hr</code> and log fever/malaise warnings on long time skips.</li>
+</ul>
+<h3>Natural Healing &amp; Untreated Bleeding</h3>
+<ul>
+<li><strong>Untreated Bleeding</strong>: Unbandaged bleeding limbs lose <code>max(1, floor(mins / 10))</code> HP on time advances of <code>5+</code> minutes.</li>
+<li><strong>Natural Recovery</strong> (requires <code>sleeping</code> or <code>resting</code>, well-fed &amp; hydrated, and no bleeding/infection on that limb):</li>
+<li><strong>SDC</strong>: <code>+1.5/hr</code> while <code>sleeping</code>, <code>+0.5/hr</code> while <code>resting</code> (<code>×1.35</code> if <code>PE &gt;= 16</code>).</li>
+<li><strong>HP</strong> (<code>sleeping</code> only): <code>+0.25/hr</code> (<code>×1.35</code> if <code>PE &gt;= 16</code>, <code>×2.0</code> if limb is <strong>bandaged</strong> or <strong>splinted</strong>).</li>
+</ul>
+<h3>Active Food Spoilage &amp; World Infrastructure</h3>
+<p>The GM controls three global toggles on the <strong>Table</strong> tab: <strong>⚡ Electrical Grid</strong>, <strong>💧 Municipal Water Supply</strong>, and <strong>🥫 Active Food Spoilage</strong>.
+- <strong>Base Room-Temp Shelf Life</strong>:
+  - Ultra-perishable (raw meat, sashimi, milk, tofu, blood bags): <strong>24h</strong>
+  - Cooked / perishable (bento, onigiri, bread, soups): <strong>48h</strong>
+  - Firm produce (apples, cabbage, potatoes, eggs): <strong>96h</strong>
+  - Canned / dried / instant / MREs: <strong>Non-perishable (<code>0</code>)</strong>
+- <strong>Storage Multipliers</strong>:
+  - <strong>Refrigerator / Freezer / Hideout</strong> with <strong>Electrical Grid ON</strong>: <code>4×</code> shelf life (reverts to <code>1×</code> during a blackout!).
+  - <strong>Cooler / Icebox / Thermos</strong>: <code>1.5×</code> shelf life (even without grid power).
+- <strong>Consuming Tainted Food/Water</strong>: Triggers a Palladium <strong>Save vs. Poison</strong> (<code>1d20 + PE Save &gt;= 14</code>; Nat 20 always saves, Nat 1 always fails). Failure inflicts <strong>12 hours of Food Poisoning</strong> (<code>sick_minutes += 720</code>) and <strong>-400 Hydration</strong>. Water Purification Tablets can purify tainted food/water.</p>
+<h3>Medical Treatment Items</h3>
+<p>Apply medical items directly to any body part from the character's Health Modal:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Item Category</th>
+<th style="text-align: left;">Examples</th>
+<th style="text-align: left;">Mechanical Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Bandages / Gauze</strong></td>
+<td style="text-align: left;">Bandage, Gauze, Medical Tape</td>
+<td style="text-align: left;">Stops bleeding, marks <strong>Bandaged</strong> (<code>2×</code> sleep HP heal), <code>+3 SDC</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sutures</strong></td>
+<td style="text-align: left;">Suture Kit</td>
+<td style="text-align: left;">Stops bleeding, marks <strong>Bandaged</strong>, <code>+4 SDC</code>, <code>+3 HP</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tourniquet</strong></td>
+<td style="text-align: left;">Tourniquet</td>
+<td style="text-align: left;">Stops severe bleeding immediately</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Antiseptics</strong></td>
+<td style="text-align: left;">Oronine, Makiron, Rubbing Alcohol</td>
+<td style="text-align: left;">Clears infection on targeted limb, <code>+1 SDC</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Antibiotics</strong></td>
+<td style="text-align: left;">Antibiotics</td>
+<td style="text-align: left;">Clears <strong>all</strong> limb infections, <code>-6h</code> sickness</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Splint</strong></td>
+<td style="text-align: left;">Splint</td>
+<td style="text-align: left;">Marks limb <strong>Splinted</strong> (halves crippled leg/arm penalties, <code>2×</code> sleep HP heal)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Antidote / Stomach Meds</strong></td>
+<td style="text-align: left;">Seirogan, Antidote</td>
+<td style="text-align: left;"><code>-12h</code> sickness / food poisoning</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Analgesics / OTC</strong></td>
+<td style="text-align: left;">Morphine / Aspirin, Bufferin, Pabron</td>
+<td style="text-align: left;">Morphine: <code>+8 SDC</code>, <code>-15 Fatigue</code>; OTC: <code>+3 SDC</code>, <code>-10 Fatigue</code>, <code>-3h</code> sickness</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Stimulants</strong></td>
+<td style="text-align: left;">Epinephrine, Ammonia</td>
+<td style="text-align: left;"><code>-35 Fatigue</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Saline IV</strong></td>
+<td style="text-align: left;">250mL / 500mL / 1L Saline IV</td>
+<td style="text-align: left;"><code>+600</code> / <code>+1200</code> / <code>+2000</code> Hydration</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Blood Bag</strong></td>
+<td style="text-align: left;">250mL / 500mL / 1L Blood Bag</td>
+<td style="text-align: left;"><code>+5</code> / <code>+8</code> / <code>+12</code> HP (cannot transfuse if spoiled)</td>
+</tr>
+</tbody>
+</table></div>
+        </div>
+    </section>
+<section class="doc-section" id="sec-5-light-sources-batteryfuel-burn-clock-linked-ambient-light" data-search-title="light sources, battery/fuel burn &amp; clock-linked ambient light">
+        <div class="sec-head">
+            <span class="sec-num">SECTION 05</span>
+            <h2>Light Sources, Battery/Fuel Burn &amp; Clock-Linked Ambient Light</h2>
+        </div>
+        <div class="sec-body">
+            <h3>Equipped Light Sources (Players &amp; NPCs)</h3>
+<ul>
+<li>Both <strong>Player Characters</strong> and <strong>NPCs</strong> (via linked loot pools) can equip 1988 light sources into <code>Hands</code>, <code>Head</code>, <code>Torso</code>, or <code>Back</code> — or slot a <strong>Weapon-Mounted Tactical Light</strong> inside an equipped firearm.</li>
+<li>In the Tactical Map token inspector, select any equipped light from the <strong>Worn Light</strong> dropdown (or <strong>None</strong> to turn it off).</li>
+<li>Built-in 1988 light profiles include:</li>
+<li><strong>Heavy-Duty / Maglite Flashlight</strong>: <code>28m / 60°</code>, <code>12h</code> (<code>D-cell</code> batteries)</li>
+<li><strong>Waterproof / Standard Flashlight</strong>: <code>20–22m / 65–70°</code>, <code>6–8h</code> (<code>AA</code> batteries)</li>
+<li><strong>Headlamp</strong>: <code>18m / 75°</code>, <code>6h</code> (<code>Head</code> slot, <code>AA</code> batteries)</li>
+<li><strong>Hand-Crank Dynamo Flashlight</strong>: <code>16m / 70°</code>, <code>2h</code> (recharges free without consumables)</li>
+<li><strong>Kerosene / Hurricane Lantern</strong>: <code>14m / 360°</code>, <code>20h</code>, flicker (<code>kerosene</code>)</li>
+<li><strong>Gas / Camping Lantern</strong>: <code>18m / 360°</code>, <code>12h</code>, flicker (<code>gas canister</code>)</li>
+<li><strong>Emergency Road Flare</strong>: <code>24m / 360°</code> red, <code>0.5h</code>, flicker (disposable chemical)</li>
+<li><strong>Glowstick</strong>: <code>7m / 360°</code> green, <code>8h</code> (<code>Torso</code> slot, disposable)</li>
+<li><strong>Candle / Zippo Lighter</strong>: <code>6m / 4m</code> (<code>360°</code>, flicker)</li>
+<li><strong>Battery / Fuel Burn &amp; Recharging</strong>: Active lights drain <code>charge_cur</code> automatically when time advances (<code>PUT /api/time</code>). Depleted lights shut off automatically and cannot be selected until recharged/refueled with matching batteries or fuel (or cranked for dynamos).</li>
+</ul>
+<h3>Clock-Linked Ambient Lighting (<code>🕒 Auto</code>)</h3>
+<p>When enabled on the Tactical Map HUD, ambient darkness automatically follows the in-game clock and weather:
+- <strong>Night (<code>20:00–04:30</code>)</strong>: <code>8%</code> base ambient light
+- <strong>Dawn (<code>04:30–08:00</code>)</strong>: ramps <code>8% → 75% → 95%</code>
+- <strong>Daylight (<code>08:00–16:30</code>)</strong>: <code>95%</code> base ambient light
+- <strong>Dusk (<code>16:30–20:00</code>)</strong>: ramps <code>95% → 35% → 10%</code>
+- <strong>Weather Multipliers</strong>: <code>Clear 1.00×</code>, <code>Fog 0.80×</code>, <code>Rain 0.72×</code>, <code>Storm 0.50×</code> (clamped <code>5%–100%</code>).</p>
+        </div>
+    </section>
+<section class="doc-section" id="sec-6-tactical-combat-engine" data-search-title="tactical combat engine">
+        <div class="sec-head">
+            <span class="sec-num">SECTION 06</span>
+            <h2>Tactical Combat Engine</h2>
+        </div>
+        <div class="sec-body">
+            <h3>Initiative &amp; Melee Rounds</h3>
+<ul>
+<li><strong>Roll Initiative</strong> rolls <code>1d20 + Initiative Bonus</code> (from P.P.) for every PC/NPC and groups same-type zombies into shared initiative entries (2 actions per melee round).</li>
+<li>Advancing past the last combatant starts the next melee round, resets every combatant's <code>actionsLeft</code>, and ticks <strong>Damage-over-Time</strong> statuses (<code>bleeding</code>: <code>1d4</code>, <code>on_fire</code>: <code>1d6</code>).</li>
+</ul>
+<h3>Attack Resolution (<code>1d20</code> vs Effective AR)</h3>
+<ol>
+<li><strong>Roll</strong>: <code>1d20 + Strike Mod + Called Shot Penalty + Fire Mode + Cover + Range + Status + Swarm Bonus</code>.</li>
+<li><strong>Critical &amp; Auto-Miss</strong>:
+   - <strong>Natural 20</strong>: Always hits (critical hit; can only be parried/dodged by a Natural 20).
+   - <strong>Auto-Miss Floor</strong>: Modified total <code>&lt;= 4</code> (Melee) or <code>&lt;= 8</code> (Ranged) always misses.
+   - Otherwise, hits if modified total <code>&gt; Effective AR</code>.</li>
+<li><strong>Hit Locations &amp; Called Shots</strong>:
+   - Default (uncalled): Melee targets <code>Torso</code>; Ranged rolls a weighted random limb.
+   - Called-shot penalties by limb size: <strong>Large (Torso)</strong> <code>0 / 0</code>, <strong>Medium (Arms/Legs)</strong> <code>Ranged -3 / Melee 0</code>, <strong>Small (Head/Hands/Feet)</strong> <code>Ranged -4 / Melee -2</code>, <strong>Tiny</strong> <code>Ranged -6 / Melee -3</code>.</li>
+</ol>
+<h3>Fire Modes, Cover &amp; Defenses</h3>
+<ul>
+<li><strong>Fire Modes</strong>:</li>
+<li><code>Single Shot</code> (<code>0</code>, <code>1×</code> dmg, 1 rd, 1 action)</li>
+<li><code>Aimed Shot</code> (<code>+3</code>, <code>1×</code> dmg, 1 rd, 2 actions)</li>
+<li><code>Short Burst</code> (<code>+1</code>, <code>2×</code> dmg, 3 rds, 1 action)</li>
+<li><code>Long Burst</code> (<code>-1</code>, <code>5×</code> dmg, 10 rds, 1 action)</li>
+<li><code>Full Auto</code> (<code>-3</code>, <code>10×</code> dmg, 20 rds, 1 action)</li>
+<li><code>Wild Shooting</code> (<code>-6</code>, <code>1×</code> dmg, 1 rd, 1 action)</li>
+<li><strong>Cover Modifiers</strong>: <code>None (0)</code>, <code>Partial (-3)</code>, <code>Heavy (-6)</code>, <code>Darkness / Fog (-6)</code>.</li>
+<li><strong>Defenses (Ties go to Defender)</strong>:</li>
+<li><strong>Parry</strong> (Melee only): <code>1d20 + Parry Mod</code>. Costs <code>0</code> actions with Auto-Parry.</li>
+<li><strong>Dodge</strong> (Melee or Ranged): <code>1d20 + Dodge Mod</code> (<code>-10</code> official Dead Reign penalty vs. modern gunfire). Costs <code>1</code> action.</li>
+<li><strong>Roll with Impact</strong> (Melee only): <code>1d20 + Roll Mod</code>. Halves incoming damage (rounded down) on success. Costs <code>1</code> action.</li>
+</ul>
+<h3>Status Effects, AoE Presets &amp; Quick Reload</h3>
+<ul>
+<li><strong>Status Effects</strong>:</li>
+<li><code>🩸 Bleeding</code>: <code>1d4</code> DoT per round</li>
+<li><code>💫 Stunned</code>: <code>-4</code> Strike / Parry / Dodge</li>
+<li><code>⬇️ Prone</code>: <code>-2</code> Strike / Parry / Dodge</li>
+<li><code>✊ Grabbed</code>: <code>-4</code> Strike / Dodge, <code>-2</code> Parry</li>
+<li><code>🔥 On Fire</code>: <code>-2</code> Strike / Parry / Dodge + <code>1d6</code> DoT per round</li>
+<li><code>☣️ Bitten</code>: Infection marker</li>
+<li><strong>AoE Templates</strong>: <strong>Frag Grenade</strong> (<code>6m</code> circle, <code>4d6</code>, <code>110m</code> noise), <strong>Molotov</strong> (<code>4m</code>, <code>2d6</code>, <code>on_fire</code>, <code>40m</code> noise), <strong>Flashbang</strong> (<code>7m</code>, <code>stunned</code>, <code>100m</code> noise), <strong>Shotgun Buckshot Cone</strong> (<code>15m / 35°</code>, <code>4d6</code>, <code>85m</code> noise), <strong>Satchel / C4</strong> (<code>10m</code>, <code>8d6</code>, <code>prone</code>, <code>160m</code> noise).</li>
+<li><strong>Quick Reload</strong>: Swaps an empty/partial magazine in a firearm with the fullest compatible loaded spare magazine in inventory in one click.</li>
+</ul>
+        </div>
+    </section>
+<section class="doc-section" id="sec-7-zombie-grab-swarming-bite-infection-corpse-pulverization" data-search-title="zombie grab, swarming, bite infection &amp; corpse pulverization">
+        <div class="sec-head">
+            <span class="sec-num">SECTION 07</span>
+            <h2>Zombie Grab, Swarming, Bite Infection &amp; Corpse Pulverization</h2>
+        </div>
+        <div class="sec-body">
+            <ul>
+<li><strong>Zombie Grab</strong>: Successful zombie Grab/Grapple hits automatically apply <code>✊ Grabbed</code> (<code>-4</code> Strike/Dodge, <code>-2</code> Parry).</li>
+<li><strong>Break Free (<code>💪 Break Free</code>)</strong>: Targeted survivors spend 1 action on an opposed <strong>P.S.</strong> contest to clear <code>grabbed</code>.</li>
+<li><strong>Swarming Bonus</strong>: Additional active zombies adjacent to a target grant the attacking zombie a <strong>Swarm Bonus</strong> (<code>+Strike</code> and defender penalties).</li>
+<li><strong>Bite Infection Chain</strong>: A zombie Bite that penetrates armour/SDC to deal flesh HP damage applies <code>☣️ Bitten</code> and triggers a Palladium <strong>Save vs. Infection</strong> (<code>1d20 + PE Save &gt;= 14</code>).</li>
+<li><strong>Downed vs. Pulverized Corpses (CDDA Rules)</strong>:</li>
+<li>Zombies keep <strong><code>Torso</code> as their sole vital limb</strong> (<code>Head</code> remains non-vital).</li>
+<li>Dropping <code>Torso</code> to <code>&lt;= 0 HP</code> knocks the zombie <strong>Downed</strong> (marked with an amber dashed ring and <code>⚠️</code>).</li>
+<li>True kill (<strong>Pulverized</strong>, marked <code>💀</code>) requires driving <code>Torso</code> to <code>-maxHp</code> <strong>or</strong> using the adjacent <strong>🔨 Pulp Corpse</strong> action (which emits a <code>12m</code> smashing noise).</li>
+<li><strong>Optional Corpse Revival (<code>☣️ Revive</code>)</strong>: When enabled in the Env bar, unpulped downed zombies rise back up after <strong>6 in-game hours</strong> (configurable <code>corpseReviveHours</code>) when time advances.</li>
+</ul>
+        </div>
+    </section>
+<section class="doc-section" id="sec-8-firearm-attachments-fouling-deployable-traps-distractions" data-search-title="firearm attachments, fouling &amp; deployable traps / distractions">
+        <div class="sec-head">
+            <span class="sec-num">SECTION 08</span>
+            <h2>Firearm Attachments, Fouling &amp; Deployable Traps / Distractions</h2>
+        </div>
+        <div class="sec-body">
+            <h3>Firearm Attachments</h3>
+<p>Slotting an <code>attachment</code> item inside a firearm automatically modifies its combat profile:
+- <strong>Suppressor / Silencer</strong>: <code>0.30×</code> gunshot noise radius, <code>2×</code> fouling buildup.
+- <strong>Scope / Telescopic Sight</strong>: <code>+2</code> Strike, <code>1.5×</code> effective range.
+- <strong>Red Dot / Reflex</strong>: <code>+1</code> Strike, <code>1.15×</code> effective range.
+- <strong>Laser Sight</strong>: <code>+1</code> Strike.
+- <strong>Weapon / Tactical Light</strong>: Exposes a <code>22m / 65°</code> (<code>6h</code> AA) light directly in the token's <strong>Worn Light</strong> dropdown.
+- <strong>Bipod / Foregrip</strong>: <code>+1</code> Strike, <code>1.1×</code> effective range.
+- <strong>Muzzle Brake / Compensator</strong>: <code>+1</code> Strike, <code>+10m</code> noise.
+- <strong>Bayonet</strong>: Grants a <code>1d6</code> melee attack profile.</p>
+<h3>Fouling &amp; Maintenance</h3>
+<ul>
+<li>Every shot fired adds fouling (<code>0–100</code>, doubled with a suppressor).</li>
+<li><strong>Effective Jam Chance</strong>: <code>baseJam + floor(fouling / 10) + jamMod</code> (capped <code>0–50%</code>; revolvers/bows only begin jamming at <code>fouling &gt;= 40</code>).</li>
+<li><strong>Cleaning (<code>🧼</code>)</strong>: Use a reusable <strong>Gun Cleaning Kit / Bore Snake</strong> or consumable <strong>Gun Oil / WD-40 / Solvent</strong> (<code>0.1</code> units) to reset fouling to <code>0</code>.</li>
+</ul>
+<h3>Deployable Traps &amp; Distractions</h3>
+<p>Deploy from inventory (<code>🪤</code>) or the GM Env bar quick-drop:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Preset</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Trigger / Light / Noise</th>
+<th style="text-align: center;">Reusable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Bear Trap</strong> (<code>🪤</code>)</td>
+<td style="text-align: left;"><code>trap</code></td>
+<td style="text-align: left;"><code>1.15m</code> trigger, <code>3d6</code> to Left Leg, applies <code>grabbed</code> + <code>bleeding</code>, <code>15m</code> noise</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tripwire Bell</strong> (<code>🔔</code>)</td>
+<td style="text-align: left;"><code>alarm</code></td>
+<td style="text-align: left;"><code>1.5m</code> trigger, <code>25m</code> alert noise</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Emergency Flare</strong> (<code>🚨</code>)</td>
+<td style="text-align: left;"><code>flare</code></td>
+<td style="text-align: left;"><code>24m</code> flickering red raycast light, <code>15m</code> noise, burns <code>30 min</code></td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Stereo Boombox</strong> (<code>📻</code>)</td>
+<td style="text-align: left;"><code>distraction</code></td>
+<td style="text-align: left;"><code>65m</code> continuous lure noise, runs <code>120 min</code></td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Radio / Timer / Pager</strong> (<code>⏰</code>)</td>
+<td style="text-align: left;"><code>distraction</code></td>
+<td style="text-align: left;"><code>35m</code> lure noise, runs <code>60 min</code></td>
+<td style="text-align: center;">Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Traps evaluate automatically during zombie turns and initiative steps, and can be toggled, re-armed, picked up, or deleted from the tactical inspector.</p>
+        </div>
+    </section>
+<section class="doc-section" id="sec-9-zombie-ai-stealth-prowl-weather-barricades" data-search-title="zombie ai, stealth (prowl), weather &amp; barricades">
+        <div class="sec-head">
+            <span class="sec-num">SECTION 09</span>
+            <h2>Zombie AI, Stealth (Prowl), Weather &amp; Barricades</h2>
+        </div>
+        <div class="sec-body">
+            <h3>Sight &amp; Stealth (Prowl)</h3>
+<ul>
+<li>Base zombie sight range scales with ambient light: <code>10 + ambient × 24</code> (<code>~12.4m</code> at 10% night, <code>~34m</code> in daylight).</li>
+<li><strong>Illumination Override</strong>: Any player carrying an active light or standing inside a light radius is visible up to at least <code>32m</code>.</li>
+<li><strong>Weather Sight Modifiers</strong>: <code>Fog</code> caps sight at <code>18m</code>; <code>Storm</code> multiplies sight by <code>0.72×</code>; <code>Rain</code> by <code>0.85×</code>.</li>
+<li><strong>Sneaking (<code>🤫 Sneak</code>)</strong>: Unlit sneaking players reduce unalerted zombie sight range by <code>0.75×</code>, shrink peripheral awareness from <code>4.5m</code> to <code>2.5m</code>, and reduce point-blank auto-spot from <code>4.0m</code> to <code>2.0m</code>. Beyond point-blank, unalerted zombies roll a <code>1d20</code> Perception test (<code>&gt;= 11</code>) penalized by the player's effective <strong>Prowl %</strong>.</li>
+</ul>
+<h3>Weather Noise Masking, Sound Emitters &amp; Barricades</h3>
+<ul>
+<li><strong>Weather Noise Multipliers</strong>: <code>Clear 1.00×</code>, <code>Fog 0.95×</code>, <code>Rain 0.70×</code>, <code>Storm 0.45×</code>. (A <code>60m</code> gunshot drops to <code>42m</code> in rain and <code>27m</code> in a storm.)</li>
+<li><strong>Sound Attractors</strong>: Gunshots, running vehicles, boomboxes, alarms, and token sound emitters alert zombies within the masked radius and cascade through nearby packs.</li>
+<li><strong>Pathfinding &amp; Barricades</strong>: Alerted zombies navigate around walls using a floor flow-field, investigate last-known memory positions, and stop to bash closed/barricaded doors and windows until breached.</li>
+</ul>
+        </div>
+    </section>
+<section class="doc-section" id="sec-10-tactical-exploration-map-1988-archetypes-shortcuts" data-search-title="tactical exploration map, 1988 archetypes &amp; shortcuts">
+        <div class="sec-head">
+            <span class="sec-num">SECTION 10</span>
+            <h2>Tactical Exploration Map, 1988 Archetypes &amp; Shortcuts</h2>
+        </div>
+        <div class="sec-body">
+            <h3>Map Engine Features</h3>
+<ul>
+<li><strong>GSI Japan &amp; OSM Vector Fetcher</strong>: Stream real Japanese roads, railways, rivers, elevation contours, forests, and building footprints by lat/lng, or load the offline 1988 preset.</li>
+<li><strong>Historical Aerial Overlays</strong>: Toggle 1945–1986 GSI historical aerial photography (<code>gazo3</code> 1984–1986 era-accurate, <code>gazo1</code>, <code>ort_old10</code>, <code>ort_USA10</code>) as tracing overlays or underlays with opacity and <code>±0.5m</code> alignment nudging.</li>
+<li><strong>Multi-Story Floors &amp; Portals</strong>: Buildings support basements (<code>B1</code>) through <code>20F</code> with auto-placed stairwells/elevators and per-floor LOS/lighting isolation.</li>
+<li><strong>Vehicles</strong>: Board/exit occupants, toggle headlights (real raycast cones), toggle running engines (continuous zombie-attracting sound emitter), rotate (<code>Q</code>/<code>E</code>), and ram targets.</li>
+<li><strong>Fog of War &amp; GM Tools</strong>: Per-scene explored memory, GM Fog Brush (reveal/hide), Player View preview, Build Mode (walls, fences, gates, hedges, custom buildings), Terrain Painter, and collaborative Draw Mode.</li>
+</ul>
+<h3>All 19 Procedural 1988 Japanese Building Archetypes</h3>
+<p>Every building automatically generates partitioned rooms, reachable doors, windows, and tactical cover furniture (and maps 1:1 to a matching Loot Generator profile):
+- <strong>Core Urban &amp; Residential</strong>: <code>residential</code>, <code>machiya</code> (townhouse), <code>apartment</code> (danji), <code>shop</code> (konbini/shōtengai), <code>supermarket</code>, <code>restaurant</code> (izakaya/diner), <code>office</code>, <code>school</code>, <code>clinic</code>, <code>hospital</code>, <code>koban</code> (police box), <code>police_station</code>, <code>warehouse</code>, <code>shed</code> (garage/shed).
+- <strong>Iconic 1988 Landmarks</strong>:
+  - <code>eki</code> (<strong>Train Station / 駅</strong>): Ticket Concourse, Kiosk/Baiten, Station Office, Ticket Gates (<em>Kaisatsu</em>), Platform/Waiting, Locker/Restroom + 2F Overpass.
+  - <code>gas_station</code> (<strong>Gas Station / ガソリンスタンド</strong>): Pump Canopy/Forecourt (with fuel <code>pump</code> islands), Service Bay, Attendant Office/Shop.
+  - <code>sento</code> (<strong>Public Bathhouse / 銭湯</strong>): Bandai Lobby, Men's &amp; Women's Changing (<em>Datsuijo</em>), Men's &amp; Women's Bath Halls (with tiled <code>bath_tub</code> basins), Boiler &amp; Fuel Room.
+  - <code>pachinko</code> (<strong>Pachinko Parlor / パチンコ店</strong>): Windowless Machine Hall (parallel <code>cabinet</code> rows), Prize Counter (<em>Keihin</em>), Counting/Vault, Manager Office.
+  - <code>jsdf_base</code> (<strong>JSDF Base / Checkpoint / 自衛隊駐屯地</strong>): Guardroom/Checkpoint, Ops &amp; Comms Center, Field Aid Station, Barracks, Armory &amp; Rations + 2F Command Wing.</p>
+<h3>Tactical Map Keyboard Shortcuts</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Key / Shortcut</th>
+<th style="text-align: left;">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><kbd>Space</kbd> (idle)</td>
+<td style="text-align: left;">Emit live Map Ping visible to the table above Fog of War</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>Space</kbd> (dragging token / measuring)</td>
+<td style="text-align: left;">Drop a movement or measurement corner waypoint pin</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>Backspace</kbd> (dragging / measuring / building)</td>
+<td style="text-align: left;">Undo the last waypoint pin or traced vertex</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>M</kbd></td>
+<td style="text-align: left;">Toggle Independent Measuring Ruler</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Q</code> / <code>E</code></strong></td>
+<td style="text-align: left;">Rotate selected token(s) or vehicle counter-clockwise / clockwise</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Ctrl+C</code> / <code>Ctrl+V</code> / <code>Ctrl+D</code></strong></td>
+<td style="text-align: left;">Copy, Paste at cursor, or Duplicate selected entities</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Delete</code> / <code>Backspace</code></strong></td>
+<td style="text-align: left;">Delete selected entity (GM / owned drawing)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>B</kbd> <em>(GM)</em></td>
+<td style="text-align: left;">Toggle Build Mode (walls, fences, gates, hedges, buildings)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>Enter</kbd> <em>(GM, Build Mode)</em></td>
+<td style="text-align: left;">Finish current traced wall or building polygon</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>O</kbd> <em>(GM)</em></td>
+<td style="text-align: left;">Quick-toggle Satellite / Historical Aerial Overlay</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>Esc</kbd></td>
+<td style="text-align: left;">Cancel active tool / close open modals &amp; context menus</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>/</kbd> <em>(Global)</em></td>
+<td style="text-align: left;">Focus Chat input (and expand chat dock if collapsed)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>Ctrl+K</kbd> / <kbd>Cmd+K</kbd> <em>(Global)</em></td>
+<td style="text-align: left;">Open Global Fuzzy Command Palette (navigation, quick tools, GM actions)</td>
+</tr>
+</tbody>
+</table></div>
+        </div>
+    </section>
+<section class="doc-section" id="sec-11-loot-generator-blueprint-library-crafting" data-search-title="loot generator, blueprint library &amp; crafting">
+        <div class="sec-head">
+            <span class="sec-num">SECTION 11</span>
+            <h2>Loot Generator, Blueprint Library &amp; Crafting</h2>
+        </div>
+        <div class="sec-body">
+            <h3>3-Layer Tag &amp; Rarity Model</h3>
+<ol>
+<li><strong>List Defaults</strong>: Each blueprint category stores default <code>tags</code>, <code>rarity</code> (<code>common: 50</code>, <code>uncommon: 20</code>, <code>rare: 6</code>, <code>very_rare: 2</code>, <code>never: 0</code>), <code>qty</code>, and optional <code>container</code> wrapper rules.</li>
+<li><strong>Per-Blueprint Overrides</strong>: Individual blueprints can add/exclude tags or override rarity, quantity, and container wrapping.</li>
+<li><strong>Auto-Tagging</strong>: <code>suggestListLootDefaults</code> automatically assigns 1988 Japan tags (including <code>eki</code>, <code>gas_station</code>, <code>sento</code>, <code>pachinko</code>, <code>jsdf</code>, <code>police</code>, <code>konbini</code>, etc.) even before manual curation.</li>
+</ol>
+<h3>Loot Generator &amp; Spawner</h3>
+<ul>
+<li><strong>Scarcity Presets</strong>: <code>Abundant (Day 1)</code> (<code>1.45×</code>), <code>Normal (Outbreak)</code> (<code>1.0×</code>), <code>Scarce (Weeks Later)</code> (<code>0.65×</code>), <code>Picked Over</code> (<code>0.38×</code>).</li>
+<li><strong>Spoilage Modes</strong>: <code>Fresh</code>, <code>Power Out (Perishables Tainted)</code>, <code>Months Later (Skip Perishables)</code>.</li>
+<li><strong>Smart Spawning</strong>: Automatically wraps liquids/canned foods/bulk fuel into matching bottles/cans/jerrycans, pairs rolled firearms with compatible magazines and ammo, optionally fills rolled bags, and commits via atomic <code>lib/spawner.js</code> manifests.</li>
+</ul>
+<h3>Crafting</h3>
+<ul>
+<li>Categorized recipes distinguish <strong>consumed ingredients</strong> from <strong>reusable tools</strong> (required in inventory but not destroyed), with quantity validation and atomic inventory updates.</li>
+</ul>
+        </div>
+    </section>
+<section class="doc-section" id="sec-12-gm-panel-1988-handouts-nhk-broadcasts-map-of-japan-dice-roller" data-search-title="gm panel, 1988 handouts / nhk broadcasts, map of japan &amp; dice roller">
+        <div class="sec-head">
+            <span class="sec-num">SECTION 12</span>
+            <h2>GM Panel, 1988 Handouts / NHK Broadcasts, Map of Japan &amp; Dice Roller</h2>
+        </div>
+        <div class="sec-body">
+            <h3>Private GM Panel (<code>GM panel</code>)</h3>
+<ul>
+<li><strong>100% DM-Only</strong>: Never exposed in <code>/api/state</code>, <code>/api/characters</code>, or player socket rooms.</li>
+<li><strong>In-Game Timers</strong>: Track absolute finish minutes (<code>ends_at</code>) with Pause/Resume/Extend/Restart and an optional <strong>Stop time</strong> flag that halts <code>PUT /api/time</code> at the exact minute the timer expires.</li>
+<li><strong>Autosaved Notes</strong>: Pinned and searchable private GM notes with debounced autosave.</li>
+</ul>
+<h3>GM Handouts &amp; 1988 NHK Emergency Broadcasts (<code>Handouts &amp; EWS</code> / <code>Journal &amp; Broadcasts</code>)</h3>
+<ul>
+<li><strong>4 Styled Handout Types</strong>:</li>
+<li><code>🚨 broadcast</code> — <strong>NHK 緊急警報放送</strong> CRT alert styling + synthesized two-tone EWS chime when pushed live.</li>
+<li><code>📰 newspaper</code> — <strong>昭和新聞 号外</strong> vintage newsprint clipping.</li>
+<li><code>📝 note</code> — Handwritten memo / found note stationery.</li>
+<li><code>📁 dossier</code> — Stamped <code>極秘</code> JSDF / Police official directive.</li>
+<li><strong>5 Built-In 1988 Templates</strong> for 1-click loading, optional CAS image attachment, Draft vs. Published state, Pinning, and <strong>Per-Player Targeting</strong> (private intel vs. whole-party broadcast).</li>
+<li><strong>Live Push (<code>📡 Push Live</code>)</strong>: Immediately pops open the styled reader modal on every recipient's screen (even while on the Tactical Map) and archives the entry in their <strong>Journal &amp; Broadcasts</strong> tab with unread badges.</li>
+</ul>
+<h3>Interactive Map of Japan (<code>Map</code>)</h3>
+<ul>
+<li>Full Leaflet + Geoman map of Japan for strategic overland travel, route drawing, and location pins.</li>
+<li>GM markers support <strong>Hidden</strong> and <strong>Per-Player Visibility</strong> (<code>allowed_users</code>) with live drag synchronization.</li>
+</ul>
+<h3>Cryptographic Dice Roller (Chat Dock)</h3>
+<p>All rolls use <code>crypto.randomInt</code> and render as structured Roll Cards in chat:
+- <strong>Public Roll</strong>: <code>/r &lt;formula&gt; [reason]</code> or <code>/roll &lt;formula&gt; [reason]</code>
+- <strong>Secret GM Roll</strong> <em>(DM only, never saved to public history)</em>: <code>/gr &lt;formula&gt; [reason]</code> or <code>/gmroll &lt;formula&gt; [reason]</code>
+- <strong>Inline Rolls</strong>: Embed up to 6 <code>[[2d6+3]]</code> expressions inside any roleplay message.
+- <strong>Supported Syntax</strong>:
+  - Compound expressions: <code>2d6 + 1d4 + 3</code>, <code>1d20 - 2</code>
+  - Keep / Drop / Advantage: <code>2d20kh1</code>, <code>2d20kl1</code>, <code>4d6dl1</code>, <code>4d6dh1</code>, <code>2d20adv</code>, <code>2d20dis</code>
+  - Exploding dice: <code>1d6!</code>, <code>3d10!</code> (capped at 20 explosions/die)
+  - Percentile shorthand: <code>d%</code>, <code>1d%</code>, <code>d100</code>
+  - Target / Skill Checks: <code>1d100 &lt;= 65</code>, <code>1d20+4 &gt;= 15</code></p>
+        </div>
+    </section>
+<section class="doc-section" id="sec-13-character-trait-system-75-traits" data-search-title="character trait system (75 traits)">
+        <div class="sec-head">
+            <span class="sec-num">SECTION 13</span>
+            <h2>Character Trait System (75 Traits)</h2>
+        </div>
+        <div class="sec-body">
+            <p>A Cataclysm-inspired character-creation trait system with <strong>75 built-in traits</strong> (<strong>30 Positive</strong> and <strong>45 Negative</strong>) integrated directly into the Character Sheet, Survival engine, Combat engine, and Tactical Map.</p>
+            <h3>Point-Buy Rules, Mutual Exclusivity &amp; Creation Lock</h3>
+            <ul>
+                <li><strong>Point Pool (<code>&lt;= 0</code>)</strong>: Positive traits cost points (<code>+1</code> to <code>+6</code>); Negative traits grant points (<code>-1</code> to <code>-6</code>). Players may only finalize traits when their <strong>net point total is <code>0</code> or less</strong>.</li>
+                <li><strong>Mutual Exclusivity</strong>: Conflicting pairs (e.g., <code>Tough</code> vs. <code>Flimsy</code>, <code>Fast Healer</code> vs. <code>Slow Healer</code>/<code>Poor Healer</code>, <code>Vegan</code> vs. <code>Hates Vegetables</code>, <code>Light Eater</code> vs. <code>Fast Metabolism</code>) are enforced symmetrically.</li>
+                <li><strong>Creation Lock &amp; GM Override</strong>: Once finalized by a player, starting traits lock against player edits (<code>403</code>). The GM can unlock, add, or remove traits at any time from the Character Sheet.</li>
+            </ul>
+            <h3>Proportional Body-Part HP / S.D.C. Scaling</h3>
+            <ul>
+                <li><strong><code>Tough</code></strong>: Rolls <code>3d6</code> bonus S.D.C. once at creation and distributes it proportionally across all 10 body parts weighted by each part's base S.D.C. (largest-remainder integer distribution).</li>
+                <li><strong><code>Flimsy</code> (<code>-25%</code> S.D.C.)</strong> &amp; <strong><code>Frail</code> (<code>-20%</code> HP)</strong>: Scale every body part's maximum S.D.C. or HP proportionally. Removing them cleanly restores the original base maximums.</li>
+            </ul>
+            <h3>Mechanical Hooks Across VTT Systems</h3>
+            <ul>
+                <li><strong>Combat &amp; Mobility</strong>: <code>Quick</code> (<code>+1</code> Attack/Melee), <code>Fast Reflexes</code> (<code>+1</code> Dodge &amp; Init), <code>Fleet-Footed</code> (<code>+2d4</code> Spd), <code>Light Step</code> (<code>+10%</code> Prowl), <code>Glass Jaw</code> (<code>+50%</code> Head damage), <code>Bad Knees</code> (<code>-5%</code> mobility skills), <code>Jittery</code> (<code>-10%</code> steady-hand skills &amp; firearm penalty), <code>Strong Back</code> (<code>2×</code> carry) / <code>Bad Back</code> (<code>0.5×</code> carry), <code>Sociable</code> / <code>Terrifying</code> (<code>+10%</code> Trust / Intimidation).</li>
+                <li><strong>Pain, Sleep &amp; Psychological Triggers</strong>: <code>Pain Sensitive</code> triggers a <code>-2</code> combat penalty on taking damage (clears at end of combat); <code>Insomniac</code> requires a <code>1d20 &gt; 8</code> sleep check when not exhausted; <code>Pyromaniac</code> rolls <code>1d100 &lt; (10 + days)</code> daily or suffers a fire-starting urge (<code>-2</code> combat / <code>-10%</code> skills).</li>
+                <li><strong>Dietary &amp; Metabolic Rules</strong>: <code>Vegan</code>, <code>Meat Intolerance</code>, <code>Grain Intolerance</code>, <code>Fructose Intolerance</code>, <code>Junkfood Intolerance</code>, and <code>Hates Vegetables</code> warn/block incompatible foods, skip them in auto-consume, and inflict Nausea if eaten. <code>Light Eater</code> (<code>0.85×</code> burn), <code>Fast Metabolism</code>, <code>Tiny Stomach</code> (<code>-25%</code> max calories &amp; hydration), and <code>High Thirst</code> scale survival rates automatically.</li>
+                <li><strong>Vision &amp; Lighting</strong>: <code>Near-Sighted</code> and <code>Far-Sighted</code> check whether glasses are equipped in the <code>Face</code> slot; <code>Night Vision</code>, <code>Mesopic</code>, <code>Albino</code>, and <code>Nyctophobia</code> integrate with tactical lighting.</li>
+                <li><strong>Mutation-Linked Traits</strong>: <code>Robust Genetics</code> draws <strong>2 candidates</strong> on non-Shock/Collapse mutation rolls so the player picks 1; <code>Evolutionary Freak</code> grants a one-time starting choice (Option A: pick 1 of the first 4 non-upgrade Beneficial mutations of any Line developing in <code>1d6</code> days; Option B: roll 2 immediate mutations on the 1D100 General Beneficial table).</li>
+            </ul>
+        </div>
+    </section>
+<section class="doc-section" id="sec-14-project-kuro-ame-genetic-mutation-cellular-restructuring" data-search-title="project kuro-ame — genetic mutation &amp; cellular restructuring">
+        <div class="sec-head">
+            <span class="sec-num">SECTION 14</span>
+            <h2>Project Kuro-Ame — Genetic Mutation &amp; Cellular Restructuring</h2>
+        </div>
+        <div class="sec-body">
+            <p>A complete <strong>Project Kuro-Ame ("Black Rain")</strong> mutation engine built on XE-88 bio-polymer rules, featuring <strong>12 Built-In Mutation Lines</strong>, an <strong>Expanded 1D100 General &amp; Unstable Pool</strong> (<strong>320 built-in mutations total</strong>), <strong>16 seeded Compound Blueprints</strong>, <strong>Anatomical Gear Locks</strong>, and a <strong>3rd-Party JSON Import</strong> system.</p>
+            <h3>Strictly GM-Only Core Trackers</h3>
+            <p>Core Trackers are stripped from all player API responses, character exports, and resolution results — <strong>only the GM</strong> can view or edit:</p>
+            <ul>
+                <li><strong><code>MS</code> (Mutagenic Saturation)</strong>: Triggers <strong>Cellular Restructuring</strong> at <code>MS &gt;= 25</code> (<code>1d6 + 2</code> in-game hours).</li>
+                <li><strong><code>PA</code> (Primer Affinity, <code>0–100</code> per Line)</strong>: Chance to pull from the highest-affinity Line (<code>85%</code> cap Pre-Threshold, <code>95%</code> cap Post-Threshold); otherwise draws from the General / Unstable Pool.</li>
+                <li><strong><code>PI</code> (Physiological Instability)</strong>: Drives the Instability Matrix; decays naturally by <code>-1d4 PI/day</code> (<code>-2d4</code> with <code>Cellular Purity</code>) when fed, hydrated, and rested (blocked if unfed at <code>MC 8+</code>).</li>
+                <li><strong><code>MC</code> (Metabolic Cost)</strong> &amp; <strong><code>stabilizerUntil</code></strong>: Active upkeep tier and <code>Beta-Blocker IX</code> stabilizer duration.</li>
+            </ul>
+            <h3>Mutagenic Compounds (16 Seeded Blueprints)</h3>
+            <ul>
+                <li><strong>Kuro-Serum (Type-C Catalyst)</strong>: <code>+35 MS</code>, <code>+10 PI</code>.</li>
+                <li><strong>NASDA Gold-Grade (Refined Catalyst)</strong>: <code>+30 MS</code>, <code>+4 PI</code>.</li>
+                <li><strong>Beta-Blocker IX (Genetic Stabilizer)</strong>: <code>-15 PI</code> and halves all <code>PI</code> gained for 24 in-game hours (does not strip mutations).</li>
+                <li><strong>Hakuro Purifier (Type-Z)</strong>: <code>-40 MS</code>, <code>-20 PI</code>, strips <code>1d4</code> random Pre-Threshold mutations (reversing attribute rolls), inflicts <code>2d6</code> HP/S.D.C. trauma &amp; 12h nausea. <strong>Never strips Threshold or Apex mutations.</strong></li>
+                <li><strong>12 Line Primers (Type-P)</strong>: One per built-in Line (<code>+35 PA</code>, <code>+5 MS</code>, <code>+5 PI</code>). Importing a custom Line automatically seeds its <code>&lt;Line&gt; Primer (Type-P)</code> blueprint.</li>
+            </ul>
+            <h3>Interactive Resolution Hold (<code>⚡ Resolve Mutation</code>) &amp; Chrysalis</h3>
+            <ul>
+                <li><strong>Restructuring Hold</strong>: When a character's <code>1d6 + 2h</code> Restructuring finishes, time advance holds it as <strong><code>Restructuring Ready</code></strong> without auto-rolling. Clicking <strong>⚡ Resolve Mutation</strong> expends <code>25 MS</code>, adds <code>+10 PI</code> (<code>+15</code> for <code>Nue</code> / purity mismatches; halved if stabilized), rolls Source Tree (<code>1d100 &lt;= effective PA</code>), and resolves the <strong>Instability Matrix</strong> (<code>1d100 + PI - P.E.</code>, <code>+10</code> if <code>Unstable Genome</code>): <code>&lt;= 45</code> Beneficial (prioritizes upgrading owned Tier-1 traits), <code>46–65</code> Neutral, <code>66–90</code> Detrimental, <code>91–115</code> Cellular Shock (<code>2d6</code> HP, <code>-1 P.B.</code>, +1 Detrimental), <code>116+</code> Systemic Collapse (Coma/Death check, <code>4d6</code> HP, +2 Detrimentals).</li>
+                <li><strong>Crossing the Threshold (Chrysalis)</strong>: Eligible at <strong><code>&gt;= 5</code> mutations in one Line</strong>, <strong><code>PA &gt;= 65</code></strong>, and <strong><code>MS &gt;= 50</code></strong>. After a 24-hour Chrysalis, clicking <strong>⚡ Resolve Chrysalis</strong> rolls vs. <code>50 + PE Coma Bonus - 15 (if PI &gt; 50)</code>, locking the Threshold Line, granting its <strong>Threshold Trait</strong> + <strong>1 random Apex Mutation</strong>, and raising the <code>PA</code> cap to <code>95%</code>.</li>
+            </ul>
+            <h3>All 12 Built-In Mutation Lines</h3>
+            <div class="table-wrap"><table>
+                <thead><tr><th>#</th><th>Line ID</th><th>Name &amp; Archetype</th><th>Threshold Trait</th></tr></thead>
+                <tbody>
+                    <tr><td>01</td><td><code>kaguya</code></td><td><strong>Kaguya</strong> (<em>Alpha / Peak-Human</em>)</td><td>Prime Specimen (<code>+4</code> attr caps)</td></tr>
+                    <tr><td>02</td><td><code>kemono</code></td><td><strong>Kemono</strong> (<em>Beast / Lupine-Ursine</em>)</td><td>The Beast Within (H.F. 12)</td></tr>
+                    <tr><td>03</td><td><code>kabuto</code></td><td><strong>Kabuto</strong> (<em>Insect / Arthropod</em>)</td><td>Exoskeletal Horror (H.F. 13, Torso lock)</td></tr>
+                    <tr><td>04</td><td><code>kuro</code></td><td><strong>Kuro</strong> (<em>Slime / XE-88 Symbiosis</em>)</td><td>Semi-Amorphous (H.F. 13, crit immune)</td></tr>
+                    <tr><td>05</td><td><code>asclepius</code></td><td><strong>Asclepius</strong> (<em>Medical / Revenant</em>)</td><td>The Walking Cadaver (H.F. 11, fights below 0 HP)</td></tr>
+                    <tr><td>06</td><td><code>nue</code></td><td><strong>Nue</strong> (<em>Chimera / Black Project</em>)</td><td>Living Nightmare (H.F. 15, Torso/Legs/Feet locks)</td></tr>
+                    <tr><td>07</td><td><code>tenma</code></td><td><strong>Tenma</strong> (<em>Umamusume / Equine</em>)</td><td>The Living Thoroughbred (H.F. 10, Legs/Feet locks)</td></tr>
+                    <tr><td>08</td><td><code>shikabane</code></td><td><strong>Shikabane</strong> (<em>Undead / Lucid Revenant</em>)</td><td>The Lucid Revenant (H.F. 13, Blob Affinity, zero fatigue)</td></tr>
+                    <tr><td>09</td><td><code>heike</code></td><td><strong>Heike</strong> (<em>Crab / Coastal Carcinization</em>)</td><td>The Heike Juggernaut (H.F. 13, Natural A.R. 14, Hands/Torso locks)</td></tr>
+                    <tr><td>10</td><td><code>komainu</code></td><td><strong>Komainu</strong> (<em>Inumimi / Pack Guardian</em>)</td><td>The Watchful Komainu (H.F. 9, Nightvision, <code>+30</code> S.D.C.)</td></tr>
+                    <tr><td>11</td><td><code>bakeneko</code></td><td><strong>Bakeneko</strong> (<em>Nekomimi / Urban Stalker</em>)</td><td>The Phantom Bakeneko (H.F. 9, <code>+30%</code> Prowl, <code>+2</code> Dodge)</td></tr>
+                    <tr><td>12</td><td><code>inaba</code></td><td><strong>Inaba</strong> (<em>Usagimimi / Mountain Scout</em>)</td><td>The Moon Hare (H.F. 8, <code>+3</code> Dodge, Legs &amp; closed-helmet locks)</td></tr>
+                </tbody>
+            </table></div>
+            <h3>Expanded 1D100 General &amp; Unstable Pool (156 Entries)</h3>
+            <ul>
+                <li><strong>50 General Beneficial</strong>, <strong>50 General Neutral &amp; Morphological</strong>, and <strong>50 General Detrimental</strong> traits (<code>01–02</code> through <code>99–00</code>).</li>
+                <li><strong>6 Stacked Morphological Extremes (<code>[Stacks]</code> Tier II Upgrades)</strong>: Rolling an owned <code>[Stacks]</code> trait a second time upgrades it — <code>Tall / Lanky → Gigantism</code>, <code>Short / Compact → Diminutive</code>, <code>Stocky / Broad → Barrel-Chested Brute</code>, <code>Gaunt / Hollow → Skeletal Wraith</code>, <code>Fragile → Paper-Thin Constitution (-40% HP/S.D.C.)</code>, and <code>Deformed / Ugly → Grotesque Abomination</code>.</li>
+                <li><strong>Duplicate Wrap-Down &amp; Antagonistic Cancellation</strong>: Standard non-<code>[Stacks]</code> duplicates move down row-by-row (wrapping <code>99–00 → 01–02</code>) until an unowned entry is found. Rolling a conflicting trait/mutation in <code>cancels</code> removes the conflicting entry instead of adding the new one.</li>
+            </ul>
+            <h3>Metabolic Cost (<code>MC</code>) Tiers, Anatomical Locks &amp; Combat Hooks</h3>
+            <div class="table-wrap"><table>
+                <thead><tr><th>Total <code>MC</code></th><th>Food &amp; Water Burn</th><th>Unfed Starvation Penalty (<code>24h+</code>)</th><th>Daily Decay / Notes</th></tr></thead>
+                <tbody>
+                    <tr><td><strong><code>0–3</code></strong></td><td><code>1.0×</code></td><td>None</td><td>Normal human intake.</td></tr>
+                    <tr><td><strong><code>4–7</code></strong></td><td><code>1.5×</code></td><td><code>-1</code> Combat, <code>-10%</code> Skills</td><td>Moderate upkeep.</td></tr>
+                    <tr><td><strong><code>8–12</code></strong></td><td><code>2.0×</code></td><td><code>-2</code> Combat, <code>-20%</code> Skills, <strong>blocks PI decay</strong></td><td>Heavy scavenging demand.</td></tr>
+                    <tr><td><strong><code>13–18</code></strong></td><td><code>3.0×</code></td><td><code>-3</code> Combat, <code>-20%</code> Skills, <code>-1</code> APM, <strong><code>1d4</code> HP/day</strong></td><td>Severe Apex burden.</td></tr>
+                    <tr><td><strong><code>19+</code></strong></td><td><code>4.0×</code></td><td><code>-3</code> Combat, <code>-20%</code> Skills, <code>-1</code> APM, <strong><code>2d4</code> HP/day</strong></td><td>Extreme Chimera upkeep.</td></tr>
+                </tbody>
+            </table></div>
+            <ul>
+                <li><strong>Anatomical Gear Locks &amp; Tailoring</strong>: Incompatible morphologies block equipping unmodified 1988 clothing, armour, or closed helmets (<code>400 Anatomical Lock</code>) unless refitted via <strong>Tailor / Refit</strong> (<code>(Tailored)</code>).</li>
+                <li><strong>Natural Weapons &amp; Active Abilities</strong>: Mutations with <code>naturalWeapon</code> sync automatically into <strong>Tactical Combat Attack Macros</strong>. Active abilities render as clickable buttons on the Character Sheet with daily limits, calorie/water costs, and timed buff windows.</li>
+                <li><strong>Combat &amp; Survival Hooks</strong>: Permanent <strong>Natural A.R.</strong>, <code>Semi-Amorphous</code> critical-hit immunity, <code>Blob Affinity</code> stealth vs. mindless zombies, <code>Shikabane</code> zero natural rest healing &amp; zero physical fatigue, and 7-day <code>Unstable Genome</code> / <code>Unstable Flesh</code> ticks.</li>
+                <li><strong>Compendium &amp; 3rd-Party JSON Import</strong>: Browse all 12 Lines and the 1D100 General Pool or import custom packs via <code>POST /api/admin/mutations/import</code> (SQLite <code>custom_mutation_catalog</code>). See <a href="MUTATION_JSON_IMPORT_GUIDE.md">MUTATION_JSON_IMPORT_GUIDE.md</a> and <a href="AI_MUTATION_DESIGN_GUIDE.md">AI_MUTATION_DESIGN_GUIDE.md</a>.</li>
+            </ul>
+        </div>
+    </section>
+    </main>
+</div>
+
+<script>
+(function () {
+    'use strict';
+    const root = document.documentElement;
+    const sidebar = document.getElementById('sidebar');
+    const searchInput = document.getElementById('guide-search');
+    const searchStatus = document.getElementById('search-status');
+    const themeBtns = [document.getElementById('theme-toggle'), document.getElementById('mobile-theme-btn')].filter(Boolean);
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const sections = Array.from(document.querySelectorAll('.doc-section'));
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+
+    // Theme persistence
+    function applyTheme(theme) {
+        root.dataset.theme = theme;
+        themeBtns.forEach(b => { b.textContent = theme === 'dark' ? '☀️' : '🌙'; });
+        try { localStorage.setItem('ttrpg_guide_theme', theme); } catch (e) {}
+    }
+    try {
+        const saved = localStorage.getItem('ttrpg_guide_theme');
+        if (saved === 'light' || saved === 'dark') applyTheme(saved);
+    } catch (e) {}
+    themeBtns.forEach(b => b.addEventListener('click', () => {
+        applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    }));
+
+    // Mobile drawer
+    if (mobileMenuBtn && sidebar) {
+        mobileMenuBtn.addEventListener('click', () => sidebar.classList.toggle('is-open'));
+        navLinks.forEach(a => a.addEventListener('click', () => sidebar.classList.remove('is-open')));
+    }
+
+    // Instant section filter
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            const q = searchInput.value.trim().toLowerCase();
+            let shown = 0;
+            sections.forEach(sec => {
+                const hit = !q || sec.textContent.toLowerCase().includes(q);
+                sec.classList.toggle('is-hidden', !hit);
+                if (hit) shown++;
+            });
+            navLinks.forEach(link => {
+                const target = document.getElementById(link.dataset.sec);
+                link.style.display = (target && !target.classList.contains('is-hidden')) ? '' : 'none';
+            });
+            if (searchStatus) {
+                searchStatus.textContent = q ? `${shown} of ${sections.length} sections match "${searchInput.value.trim()}"` : '';
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.activeElement !== searchInput && !e.ctrlKey && !e.metaKey) {
+                e.preventDefault();
+                searchInput.focus();
+            } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+                searchInput.value = '';
+                searchInput.dispatchEvent(new Event('input'));
+                searchInput.blur();
+            }
+        });
+    }
+
+    // Active section scrollspy
+    if ('IntersectionObserver' in window) {
+        const linkById = new Map(navLinks.map(a => [a.dataset.sec, a]));
+        const obs = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(a => a.classList.remove('is-active'));
+                    const active = linkById.get(entry.target.id);
+                    if (active) active.classList.add('is-active');
+                }
+            }
+        }, { rootMargin: '-15% 0px -70% 0px', threshold: 0.01 });
+        sections.forEach(s => obs.observe(s));
+    }
+})();
+</script>
+</body>
+</html>
