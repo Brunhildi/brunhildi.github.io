@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1988 Survival VTT — Player Field Manual &amp; User Guide</title>
+<style>
+:root {
+    --bg: #0f161b;
+    --bg-elev: #162028;
+    --bg-card: #1b2730;
+    --bg-sub: #121b22;
+    --line: rgba(255, 255, 255, 0.10);
+    --line-strong: rgba(255, 255, 255, 0.20);
+    --text: #e6edf2;
+    --text-muted: #98aab8;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --crimson: #ef5350;
+    --amber: #fbbf24;
+    --emerald: #34d399;
+    --hanko: #c62828;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --sidebar-w: 292px;
+}
+html[data-theme="light"] {
+    --bg: #f4efe6;
+    --bg-elev: #ebe4d7;
+    --bg-card: #ffffff;
+    --bg-sub: #faf7f2;
+    --line: rgba(34, 28, 22, 0.12);
+    --line-strong: rgba(34, 28, 22, 0.22);
+    --text: #1f1b16;
+    --text-muted: #5c5346;
+    --accent: #0e6f8c;
+    --accent-soft: rgba(14, 111, 140, 0.10);
+    --crimson: #b71c1c;
+    --amber: #b45309;
+    --emerald: #047857;
+    --hanko: #b71c1c;
+    --shadow: 0 6px 20px rgba(31, 27, 22, 0.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    font-size: 15px;
+}
+.layout {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    min-height: 100vh;
+}
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--bg-elev);
+    border-right: 1px solid var(--line);
+    padding: 18px 14px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px 10px;
+    border-bottom: 1px solid var(--line);
+}
+.hanko {
+    width: 36px;
+    height: 36px;
+    border-radius: 7px;
+    background: var(--hanko);
+    color: #fff8e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 19px;
+    box-shadow: inset 0 0 0 2px rgba(255, 248, 225, 0.45);
+    flex-shrink: 0;
+}
+.brand-text b { display: block; font-size: 14px; letter-spacing: 0.02em; }
+.brand-text span { display: block; font-size: 11px; color: var(--text-muted); }
+.sidebar-controls { display: flex; gap: 6px; }
+.search-input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 13px;
+}
+.theme-btn {
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-card);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+.search-status { font-size: 11.5px; color: var(--text-muted); min-height: 16px; }
+.nav-list { display: flex; flex-direction: column; gap: 3px; }
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 12.8px;
+    border-left: 2px solid transparent;
+}
+.nav-link:hover, .nav-link.is-active {
+    background: var(--accent-soft);
+    color: var(--text);
+    border-left-color: var(--accent);
+}
+.nav-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 20px;
+}
+.sidebar-foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+}
+.sidebar-foot a { color: var(--accent); text-decoration: none; }
+.sidebar-foot a:hover { text-decoration: underline; }
+
+.content {
+    padding: 28px clamp(16px, 3vw, 44px) 64px;
+    max-width: 1060px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+.hero {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--hanko);
+    border-radius: 10px;
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+}
+.hero-kicker {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--crimson);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+.hero h1 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 31px); line-height: 1.2; }
+.hero p { margin: 0 0 14px; color: var(--text-muted); max-width: 78ch; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg-sub);
+    border: 1px solid var(--line-strong);
+    font-size: 12px;
+}
+
+.doc-section {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+.doc-section.is-hidden { display: none; }
+.sec-head {
+    background: var(--bg-elev);
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+}
+.sec-num {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+.sec-head h2 { margin: 2px 0 0; font-size: 19px; }
+.sec-body { padding: 18px 22px 22px; }
+.sec-body h3 {
+    margin: 18px 0 8px;
+    font-size: 15.5px;
+    color: var(--accent);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 4px;
+}
+.sec-body h3:first-child { margin-top: 0; }
+.sec-body p { margin: 0 0 10px; }
+.sec-body ul, .sec-body ol { margin: 6px 0 12px; padding-left: 22px; }
+.sec-body li { margin-bottom: 5px; }
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 10px;
+    margin: 10px 0 14px;
+}
+.mini-card {
+    background: var(--bg-sub);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 11px 13px;
+}
+.mini-card b { display: block; margin-bottom: 4px; font-size: 13.5px; color: var(--text); }
+.mini-card p { margin: 0; font-size: 13px; color: var(--text-muted); }
+
+.callout {
+    background: var(--bg-sub);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 7px;
+    padding: 11px 14px;
+    margin: 12px 0;
+    font-size: 13.8px;
+}
+.callout.warn { border-left-color: var(--amber); background: rgba(251, 191, 36, 0.08); }
+.callout.danger { border-left-color: var(--crimson); background: rgba(239, 83, 80, 0.09); }
+.callout.tip { border-left-color: var(--emerald); background: rgba(52, 211, 153, 0.08); }
+.callout-title {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.step-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.step-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--bg-sub);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+.step-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 800;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: rgba(128, 128, 128, 0.14);
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+kbd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 1px 0 var(--line-strong);
+}
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin: 10px 0 14px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+thead th {
+    background: var(--bg-elev);
+    color: var(--text);
+    font-weight: 700;
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line-strong);
+    white-space: nowrap;
+}
+tbody td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--accent-soft); }
+
+.mobile-bar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 14px;
+    align-items: center;
+    justify-content: space-between;
+}
+@media (max-width: 920px) {
+    .layout { grid-template-columns: 1fr; }
+    .mobile-bar { display: flex; }
+    .sidebar {
+        position: fixed; left: 0; top: 0; bottom: 0; width: min(300px, 86vw);
+        z-index: 60; transform: translateX(-105%); transition: transform 0.2s ease; box-shadow: var(--shadow);
+    }
+    .sidebar.is-open { transform: translateX(0); }
+    .content { padding: 18px 14px 56px; }
+    .sec-body { padding: 14px 16px; }
+}
+@media print {
+    .sidebar, .mobile-bar { display: none !important; }
+    .layout { display: block; }
+    body { background: #fff; color: #111; font-size: 10.5pt; }
+    .hero, .doc-section { box-shadow: none; border: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+<div class="mobile-bar">
+    <div style="display:flex;align-items:center;gap:8px;">
+        <div class="hanko" style="width:28px;height:28px;font-size:15px;">生</div>
+        <strong style="font-size:13.5px;">Survivor's Field Guide (1988)</strong>
+    </div>
+    <div style="display:flex;gap:6px;">
+        <button type="button" class="theme-btn" id="mobile-theme-btn" title="Toggle theme">☀️</button>
+        <button type="button" class="theme-btn" id="mobile-menu-btn">☰ Contents</button>
+    </div>
+</div>
+
+<div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Player Guide Sections">
+        <div class="brand">
+            <div class="hanko" aria-hidden="true">生</div>
+            <div class="brand-text">
+                <b>Survivor's Field Guide</b>
+                <span>昭和63年 (1988) Player Manual</span>
+            </div>
+        </div>
+
+        <div class="sidebar-controls">
+            <input type="search" id="guide-search" class="search-input" placeholder="Search guide… ( / )" aria-label="Search player guide">
+            <button type="button" class="theme-btn" id="theme-toggle" title="Toggle Dark / Paper theme">☀️</button>
+        </div>
+        <div class="search-status" id="search-status" aria-live="polite"></div>
+
+        <nav class="nav-list" id="nav-list">
+            <a class="nav-link" href="#sec-1" data-sec="sec-1"><span class="nav-num">01</span><span class="nav-title">Getting Started &amp; Interface</span></a>
+            <a class="nav-link" href="#sec-2" data-sec="sec-2"><span class="nav-num">02</span><span class="nav-title">Character Creation &amp; Traits</span></a>
+            <a class="nav-link" href="#sec-3" data-sec="sec-3"><span class="nav-num">03</span><span class="nav-title">Inventory, Bags &amp; Armour</span></a>
+            <a class="nav-link" href="#sec-4" data-sec="sec-4"><span class="nav-num">04</span><span class="nav-title">Food, Water, Sleep &amp; Medical</span></a>
+            <a class="nav-link" href="#sec-5" data-sec="sec-5"><span class="nav-num">05</span><span class="nav-title">Tactical Map, Light, Stealth &amp; Cars</span></a>
+            <a class="nav-link" href="#sec-6" data-sec="sec-6"><span class="nav-num">06</span><span class="nav-title">Combat, Firearms &amp; Zombies</span></a>
+            <a class="nav-link" href="#sec-7" data-sec="sec-7"><span class="nav-num">07</span><span class="nav-title">Mutations &amp; Project Kuro-Ame</span></a>
+            <a class="nav-link" href="#sec-8" data-sec="sec-8"><span class="nav-num">08</span><span class="nav-title">Dice, Journal, Map &amp; Shortcuts</span></a>
+        </nav>
+
+        <div class="sidebar-foot">
+            <strong>Additional References</strong>
+            <a href="Project%20Kuro-Ame%20Mutation%20Compendium.html">Mutation Compendium (All 12 Lines)</a>
+            <a href="VTT%20Mechanics%20%26%20Systems%20Guide.html">Complete Systems Guide</a>
+        </div>
+    </aside>
+
+    <main class="content">
+        <header class="hero">
+            <div class="hero-kicker">📻 昭和63年 (1988) · FUKUSHIMA SURVIVAL VTT · PLAYER HANDBOOK</div>
+            <h1>Player Field Guide &amp; Survival Manual</h1>
+            <p>Everything you need as a player to build your survivor, pack and layer gear, treat wounds, explore dark 1988 Japanese streets without waking the dead, fight in tactical combat, and survive Project Kuro-Ame mutations.</p>
+            <div class="hero-stats">
+                <span class="stat-pill"><b>5</b> Player Views</span>
+                <span class="stat-pill"><b>75</b> Creation Traits</span>
+                <span class="stat-pill"><b>8</b> Armour Slots · <b>10</b> Limbs</span>
+                <span class="stat-pill"><kbd>Ctrl+K</kbd> Command Palette</span>
+                <span class="stat-pill"><kbd>/</kbd> Quick Chat Focus</span>
+            </div>
+        </header>
+
+        <!-- SECTION 1 -->
+        <section class="doc-section" id="sec-1" data-search-title="getting started interface workspace windows">
+            <div class="sec-head">
+                <span class="sec-num">SECTION 01</span>
+                <h2>Getting Started &amp; Your Interface</h2>
+            </div>
+            <div class="sec-body">
+                <h3>The Five Player Tabs (Left Navigation Rail)</h3>
+                <p>After logging in, the left navigation rail switches between your five core workspaces, while the collapsible <strong>Chat</strong> dock sits on the side so you can roll dice and talk in real time from any screen.</p>
+                <div class="card-grid">
+                    <div class="mini-card">
+                        <b>📋 Characters</b>
+                        <p>Your character sheet, 8 Palladium attributes, skills, 75-trait picker, mutation cards, 10-part health modal, 8-slot paper doll, backpack inventory, and crafting.</p>
+                    </div>
+                    <div class="mini-card">
+                        <b>📦 Shared Storage</b>
+                        <p>Party loot pools, camp lockers, vehicles, and scavenged caches shared across the group. Drag or transfer items directly to/from your character.</p>
+                    </div>
+                    <div class="mini-card">
+                        <b>📰 Journal &amp; Broadcasts</b>
+                        <p>Received GM handouts, newspaper clippings, secret memos, and 1988 NHK Emergency Broadcasts (<code>EWS</code>), complete with unread badges and pinned notes.</p>
+                    </div>
+                    <div class="mini-card">
+                        <b>🗺️ Map of Japan</b>
+                        <p>Strategic overland map of Japan showing known roads, party pins, distance measurements, and shared route markers.</p>
+                    </div>
+                    <div class="mini-card">
+                        <b>🎯 Tactical Map</b>
+                        <p>Live gridless exploration and combat map with dynamic flashlights, fog of war, building interiors, zombie patrols, attack macros, and drivable vehicles.</p>
+                    </div>
+                </div>
+
+                <h3>Top Bar, Showa Clock &amp; Multi-Monitor Tools</h3>
+                <ul>
+                    <li><strong>7-Segment Showa Clock (<code>昭和63年</code>)</strong>: Shows the current in-game date, time, and Japanese time-of-day kanji (<code>朝</code> Morning / <code>昼</code> Day / <code>夕</code> Dusk / <code>夜</code> Night). Whenever the GM advances time, your hunger, thirst, sleep, healing, spoilage, and flashlight batteries update automatically.</li>
+                    <li><strong>Infrastructure Status Strip</strong>: Under <strong>Characters</strong>, a live status strip tells you whether the regional <strong>⚡ Electrical Grid</strong> (keeps fridges running!) and <strong>💧 Municipal Water</strong> are online or collapsed.</li>
+                    <li><strong>Command Palette (<kbd>Ctrl+K</kbd> / <kbd>Cmd+K</kbd>)</strong>: Press <kbd>Ctrl+K</kbd> anywhere (or click <strong>⌘K</strong>) to jump to any tab, open a character's Health Modal, jump to a Shared Pool, toggle dark/light theme, or pop out a window.</li>
+                    <li><strong>Pop-Out Multi-Monitor Windows (<code>↗️</code>)</strong>: Use the Command Palette to detach <strong>Character Sheet</strong>, <strong>Loot &amp; Storage</strong>, <strong>Journal &amp; Broadcasts</strong>, or <strong>Table Chat</strong> into separate OS windows alongside the Tactical Map.</li>
+                    <li><strong>Radio Strip</strong>: Inside Shared Storage, you can play or pause the optional <em>Japan City Pop</em> atmospheric stream.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section class="doc-section" id="sec-2" data-search-title="character creation attributes palladium hand to hand skills traits point buy">
+            <div class="sec-head">
+                <span class="sec-num">SECTION 02</span>
+                <h2>Character Creation, Palladium Rules &amp; Traits</h2>
+            </div>
+            <div class="sec-body">
+                <h3>Step-by-Step: Building a Survivor</h3>
+                <ol class="step-list">
+                    <li class="step-item">
+                        <span class="step-badge">1</span>
+                        <div><strong>Create &amp; Roll Attributes:</strong> Enter a name under <strong>Characters</strong> and click <strong>Create character</strong>. Open <strong>📊 Core Attributes, O.C.C. &amp; Auto-Bonuses</strong> and click <strong>🎲 Roll 3d6</strong> (or enter GM-approved starting scores). Bonuses automatically calculate whenever an attribute hits <strong>16+</strong>.</div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-badge">2</span>
+                        <div><strong>Pick Hand-to-Hand &amp; Skills:</strong> Select your starting <strong>Hand-to-Hand Style</strong>, add your O.C.C. <strong>Weapon Proficiencies (W.P.)</strong>, and add your percentile <strong>Skills</strong>. Your sheet computes <code>Base + (Level - 1) × Per-Level + I.Q. Bonus + Misc</code> automatically (up to <code>98%</code>).</div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-badge">3</span>
+                        <div><strong>Select Starting Traits (<code>&lt;= 0</code> Points):</strong> Open the <strong>🧬 Traits</strong> selector. Positive traits cost points (<code>+1</code> to <code>+6</code>) and negative flaws refund points (<code>-1</code> to <code>-6</code>). You can finalize and lock your starting selection only when your net point total is <strong><code>0</code> or less</strong> and no mutually exclusive traits clash.</div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-badge">4</span>
+                        <div><strong>Gear Up &amp; Set Exertion:</strong> Move starting equipment from Shared Storage, equip clothes/armour in your Paper Doll, load magazines into firearms, and verify your <strong>Exertion</strong> dropdown matches what your survivor is doing (usually <code>normal</code> while travelling, <code>sleeping</code> at night).</div>
+                    </li>
+                </ol>
+
+                <h3>The 8 Palladium Attributes (Bonuses Begin at <code>16+</code>)</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Attribute</th><th>Abbrev.</th><th>What It Automatically Does on Your Sheet</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Intelligence Quotient</strong></td><td><code>I.Q.</code></td><td>Grants a one-time <code>+(I.Q. − 14)%</code> bonus to all skills that use I.Q.</td></tr>
+                            <tr><td><strong>Mental Endurance</strong></td><td><code>M.E.</code></td><td>Grants <code>+floor((M.E. − 14) / 2)</code> to <strong>Save vs. Insanity &amp; Psionics</strong>.</td></tr>
+                            <tr><td><strong>Mental Affinity</strong></td><td><code>M.A.</code></td><td>Sets your <strong>Trust / Intimidate %</strong> (`40%` at 16 up to `97%` at 30).</td></tr>
+                            <tr><td><strong>Physical Strength</strong></td><td><code>P.S.</code></td><td>Adds <code>+(P.S. − 15)</code> to all damaging melee attacks and scales Carry/Lift kg (`P.S. × 4.5 kg` up to 16, `× 9.0 kg` at 17+; Lift = `2×` Carry).</td></tr>
+                            <tr><td><strong>Physical Prowess</strong></td><td><code>P.P.</code></td><td>Adds <code>+floor((P.P. − 14) / 2)</code> to <strong>Strike, Parry, Dodge, and Initiative</strong>.</td></tr>
+                            <tr><td><strong>Physical Endurance</strong></td><td><code>P.E.</code></td><td>Adds <code>+floor((P.E. − 14) / 2)</code> to <strong>Save vs. Poison, Disease &amp; Infection</strong>, raises Coma/Death Save %, and grants <code>1.35×</code> natural healing speed at 16+.</td></tr>
+                            <tr><td><strong>Physical Beauty</strong></td><td><code>P.B.</code></td><td>Sets <strong>Charm / Impress %</strong> (`30%` at 16 up to `92%` at 30).</td></tr>
+                            <tr><td><strong>Speed</strong></td><td><code>Spd</code></td><td>Sets tactical movement per 15s combat round: <strong><code>Spd × 4.57 m</code></strong>.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>How Character Traits Shape Survival</h3>
+                <ul>
+                    <li><strong>Proportional Health Scaling:</strong> <code>Tough</code> rolls <code>3d6</code> extra S.D.C. distributed proportionally across all 10 body parts; <code>Flimsy</code> reduces every body part's max S.D.C. by <code>25%</code>; <code>Frail</code> reduces every part's max HP by <code>20%</code>.</li>
+                    <li><strong>Dietary Restrictions:</strong> Traits like <code>Vegan</code>, <code>Meat Intolerance</code>, <code>Grain Intolerance</code>, <code>Fructose Intolerance</code>, <code>Junkfood Intolerance</code>, and <code>Hates Vegetables</code> warn you (or block until confirmed) if you try to eat incompatible food, automatically skip them during <strong>Auto-Consume</strong>, and inflict Nausea if eaten anyway.</li>
+                    <li><strong>Glasses &amp; Light Traits:</strong> <code>Near-Sighted</code> and <code>Far-Sighted</code> impose penalties unless you have corrective glasses equipped in your <code>Face</code> slot. <code>Night Vision</code>, <code>Mesopic</code>, <code>Albino</code>, and <code>Nyctophobia</code> react directly to dark or brightly lit tactical maps.</li>
+                    <li><strong>Pain &amp; Sleep Flaws:</strong> <code>Pain Sensitive</code> inflicts <code>-2</code> combat after you take damage until combat ends; <code>Insomniac</code> requires a roll when attempting to sleep before exhaustion; <code>Pyromaniac</code> builds a daily fire-starting urge.</li>
+                    <li><strong>Mutation-Linked Creation Traits:</strong> <code>Robust Genetics</code> lets you choose between <strong>2 manifested candidates</strong> during non-catastrophic mutations. <code>Evolutionary Freak</code> gives you a one-time button on your sheet either to pick one of the first 4 Beneficial mutations from any Line (developing in <code>1d6</code> days) or to roll 2 random General Beneficial mutations immediately.</li>
+                </ul>
+                <div class="callout warn">
+                    <span class="callout-title">Creation Lock</span>
+                    Once you save and lock your starting Traits, only the GM can unlock or modify them later. Always double-check your trait synergy and eyewear/diet consequences before locking!
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section class="doc-section" id="sec-3" data-search-title="inventory containers bags weight paper doll armour layering">
+            <div class="sec-head">
+                <span class="sec-num">SECTION 03</span>
+                <h2>Inventory, Containers, Shared Pools &amp; Layered Armour</h2>
+            </div>
+            <div class="sec-body">
+                <h3>Managing Bags, Ammo &amp; Weight</h3>
+                <ul>
+                    <li><strong>Rigid vs. Flexible Bags:</strong> Hard containers (<code>Ammo Can</code>, <code>Tin</code>, <code>Hard Case</code>) occupy a fixed exterior size—putting items inside them doesn't bloat their outer volume. Soft backpacks and clothing pockets expand in total volume as you fill them.</li>
+                    <li><strong>Clothing Pockets:</strong> Jackets, cargo pants, and vests with pocket volume behave just like wearable containers. Note that items inside equipped clothes still count toward your carried kg!</li>
+                    <li><strong>Multi-Select &amp; Safe Transfers:</strong> Hold-select or tick multiple items to move them in one batch between your bags, party pools, vehicles, and loot drops. Right-click any item for fast actions (Use, Purify, Equip, Drop, Auto-Consume toggle, or Mark Tailored).</li>
+                    <li><strong>Encumbrance Thresholds:</strong> Keep carried weight under <code>50%</code> of your Carry Limit to avoid penalties:
+                        <ul>
+                            <li><code>&gt; 50%</code> Carry (<strong>Medium</strong>): <code>0.90× Spd</code>, <code>-1</code> Combat.</li>
+                            <li><code>&gt; 75%</code> Carry (<strong>Heavy</strong>): <code>0.75× Spd</code>, <code>-2</code> Combat, <code>-15%</code> Mobility Skills.</li>
+                            <li><code>&gt; 100%</code> Carry (<strong>Over-Encumbered</strong>): <code>0.50× Spd</code>, <code>-4</code> Combat, <code>-30%</code> Mobility Skills.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>8-Slot Paper Doll &amp; Layered Worn Armour</h3>
+                <p>You can layer multiple items onto the same Paper Doll slot (<code>Head</code>, <code>Face</code>, <code>Arms</code>, <code>Torso</code>, <code>Back</code>, <code>Hands</code>, <code>Legs</code>, <code>Feet</code>). There is no rigid slot lock per layer—only <strong>Worn Order</strong>:</p>
+                <ul>
+                    <li><strong>Outermost Takes the Hit First:</strong> Equipping an item places it on the <strong>outside</strong>. Use the up/down layering arrows in your Paper Doll to slide a <code>PASGT Vest</code> under a raincoat or outside your sweatshirt.</li>
+                    <li><strong>Damage Routing:</strong> Hits strike the outermost armour piece covering that limb first (e.g., jacket → vest → natural <strong>S.D.C.</strong> → <strong>HP</strong>). Plain cloth absorbs `0` damage, while ballistic/riot gear blocks hits with its <strong>A.R.</strong> until its Armour S.D.C. breaks to `0`.</li>
+                    <li><strong>Armour Penalties:</strong> Heavy vests and riot helmets stack Prowl (up to <code>-80%</code>) and Speed (up to <code>-70%</code>) penalties, so strip heavy plates when scouting silently.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section class="doc-section" id="sec-4" data-search-title="survival food water hunger thirst sleep fatigue spoilage medical heal bleeding bandage">
+            <div class="sec-head">
+                <span class="sec-num">SECTION 04</span>
+                <h2>Staying Alive: Food, Water, Fatigue, Spoilage &amp; Medical Care</h2>
+            </div>
+            <div class="sec-body">
+                <h3>Exertion Levels &amp; Auto-Consume</h3>
+                <p>Your <strong>Exertion</strong> selector controls how fast you burn calories/hydration and gain or recover fatigue whenever the GM advances the clock:</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Exertion Setting</th><th>Cal / hr</th><th>Water / hr</th><th>Fatigue / hr</th><th>Best Used When…</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>sleeping</code></td><td><code>55</code></td><td><code>50</code></td><td><code>-12.5</code> (clears <code>2×</code> sleep debt)</td><td>Bunking down for 6–8 hours in safe shelter.</td></tr>
+                            <tr><td><code>resting</code></td><td><code>80</code></td><td><code>80</code></td><td><code>-3.0</code> (floor <code>20</code>)</td><td>Catching your breath, bandaging, reading, keeping watch.</td></tr>
+                            <tr><td><code>normal</code></td><td><code>200</code></td><td><code>200</code></td><td><code>+4.5</code></td><td>Walking, scavenging, exploring buildings.</td></tr>
+                            <tr><td><code>high</code></td><td><code>500</code></td><td><code>600</code></td><td><code>+10.0</code></td><td>Jogging, hauling heavy scrap, climbing.</td></tr>
+                            <tr><td><code>extreme</code></td><td><code>1000</code></td><td><code>1250</code></td><td><code>+20.0</code></td><td>Sprinting away from hordes, sustained melee brawls.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <ul>
+                    <li><strong>Auto-Consume (<code>🍽️ AUTO</code>):</strong> Enable character-level <strong>Auto-Consume</strong> and flag safe rations with <strong>Enable Auto-Consume</strong> so your survivor automatically eats and drinks during long rests without touching spoiled food or items banned by your dietary traits.</li>
+                    <li><strong>Sleep Debt &amp; Fatigue Penalties:</strong> Staying awake at <code>Fatigue &gt;= 80</code> builds Sleep Debt. Being <strong>Tired (`50–69`)</strong> gives `-1` combat/`-5%` skills; <strong>Fatigued (`70–89`)</strong> gives `0.85× Spd`, `-2` combat, `-15%` skills; <strong>Exhausted (`90–100`)</strong> gives `0.65× Spd`, `-3` combat, `-25%` skills.</li>
+                </ul>
+
+                <h3>Food Spoilage, Grid Power &amp; Purification</h3>
+                <ul>
+                    <li><strong>Keep Perishables Cold:</strong> Ultra-perishables (raw meat, sashimi, milk, blood bags) spoil in <code>24h</code> at room temperature; cooked food (onigiri, bento, bread) in <code>48h</code>; produce in <code>96h</code>. Storing food in a <strong>Refrigerator/Freezer</strong> extends shelf life <code>4×</code> while the <strong>Electrical Grid</strong> is ON; <strong>Coolers/Iceboxes</strong> grant <code>1.5×</code> even in blackouts.</li>
+                    <li><strong>Tainted Rations:</strong> Eating spoiled food or dirty water triggers a <strong>Save vs. Poison</strong> (`1d20 + PE Save &gt;= 14`). Failing inflicts <strong>12 hours of Food Poisoning</strong> (<code>0.85× Spd</code>, <code>-2</code> combat, <code>-15%</code> skills) and heavy dehydration. Right-click <strong>Water Purification Tablets</strong> (<code>🧪 Purify</code>) to clean tainted food or water beforehand!</li>
+                </ul>
+
+                <h3>Treating Wounds (The 10-Part Health Modal)</h3>
+                <p>Click your survivor's Health bar (or press <kbd>Ctrl+K</kbd> → <em>Health &amp; Wounds</em>) to check all 10 body parts (<code>Head</code>, <code>Torso</code>, Arms, Hands, Legs, Feet). Dropping <code>Head</code> or <code>Torso</code> to <code>0 HP</code> is lethal—and untreated bleeding drains HP continuously during time skips and blocks natural healing!</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Emergency</th><th>What to Use</th><th>Effect</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>🩸 Bleeding Limb</strong></td><td>Bandage, Gauze, Suture Kit, Tourniquet</td><td>Stops blood loss immediately; Bandage/Gauze/Sutures mark the limb <strong>Bandaged</strong> (`2×` sleep HP recovery + small S.D.C./HP boost).</td></tr>
+                            <tr><td><strong>🦠 Wound Infection</strong></td><td>Oronine H, Makiron, Alcohol, or Antibiotics</td><td>Antiseptics clear one infected limb; <strong>Antibiotics</strong> clear all infections and shave `-6h` off sickness. Infected limbs add `+2 fatigue/hr`.</td></tr>
+                            <tr><td><strong>🦴 Crippled Leg / Arm</strong></td><td>Medical Splint</td><td>Cuts crippled-leg speed penalty (`0.50× → 0.75×`) and crippled-arm penalty (`-2 → -1`) in half, plus grants `2×` sleep HP healing.</td></tr>
+                            <tr><td><strong>🤢 Food Poisoning / Pain</strong></td><td>Seirogan, Antidote, Bufferin, Morphine, Epinephrine</td><td>Clears up to `12h` sickness (`Antidote/Seirogan`), restores S.D.C. / lowers fatigue (`Morphine`/`OTC`), or wakes you from exhaustion (`Epinephrine`).</td></tr>
+                            <tr><td><strong>💧 Severe Shock / Blood Loss</strong></td><td>Saline IV or Blood Bag *(check not spoiled!)*</td><td><code>Saline IV</code> restores `600–2000` hydration; fresh <code>Blood Bag</code> restores `5–12 HP`.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Crafting &amp; Repairing</h3>
+                <p>Click <strong>Craft</strong> on your character card to open the recipe workshop. Recipes separate <strong>consumed ingredients</strong> (e.g. cloth, alcohol) from <strong>reusable tools</strong> (sewing kit, pliers, crowbar—must be in your inventory, not destroyed). Multi-minute crafting sets a timer and locks changing your Exertion until finished.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section class="doc-section" id="sec-5" data-search-title="tactical map flashlight stealth prowl sneak weather vehicles movement waypoints ping ruler">
+            <div class="sec-head">
+                <span class="sec-num">SECTION 05</span>
+                <h2>Tactical Map: Movement, Lighting, Stealth &amp; Vehicles</h2>
+            </div>
+            <div class="sec-body">
+                <h3>Movement, Waypoints &amp; Map Navigation</h3>
+                <ul>
+                    <li><strong>Drag &amp; Measure:</strong> Drag your token across the map to preview distance in meters against your round movement allowance (`Spd × 4.57 m`, modified by encumbrance, wounds, and armour).</li>
+                    <li><strong>Multi-Segment Paths:</strong> While dragging your token (or measuring with <kbd>M</kbd>), press <kbd>Space</kbd> to drop a corner waypoint pin around walls or hallways, and <kbd>Backspace</kbd> to undo the last pin.</li>
+                    <li><strong>Rotate Facing (<kbd>Q</kbd> / <kbd>E</kbd>):</strong> Select your token and tap <kbd>Q</kbd> or <kbd>E</kbd> to aim your flashlight cone or vehicle facing.</li>
+                    <li><strong>Ping the Table (<kbd>Space</kbd>):</strong> When not dragging, tap <kbd>Space</kbd> to send a pulsing tactical ping at your cursor visible to everyone above Fog of War.</li>
+                    <li><strong>Multi-Story Floors:</strong> Inside multi-story buildings (e.g. `Eki` stations or hospitals), use the floor switcher (`B1`–`20F`) when taking stairs or elevators.</li>
+                </ul>
+
+                <h3>Flashlights, Batteries &amp; Darkness</h3>
+                <ul>
+                    <li><strong>Selecting a Light:</strong> Equip a flashlight, headlamp, glowstick, or lantern in inventory (or slot a <strong>Tactical Light</strong> inside your rifle/pistol), then select it from your token's <strong>Worn Light</strong> dropdown on the Tactical Map.</li>
+                    <li><strong>Watch Your Charge:</strong> Active lights burn battery/fuel minutes whenever time skips pass. Depleted flashlights turn off automatically until refilled with matching <code>AA</code>/<code>D-cell</code> batteries or fuel (or cranked free for <strong>Hand-Crank Dynamos</strong>).</li>
+                    <li><strong>Light Gives You Away:</strong> Carrying an active beam makes you visible to zombies out to at least <strong>32 meters</strong> regardless of sneaking or night ambient darkness! Flick your beam <strong>None</strong> before crossing open streets at night.</li>
+                </ul>
+
+                <h3>Stealth (`🤫 Sneak`) &amp; Weather Masking</h3>
+                <ul>
+                    <li><strong>Toggle <code>🤫 Sneak</code>:</strong> When unlit and sneaking, unalerted zombies suffer reduced sight (`0.75×` distance), narrower peripheral awareness (`2.5m`), and shrunk point-blank auto-spot (`2.0m`). Beyond point-blank, zombies must beat a Perception roll penalized by your live <strong>Prowl %</strong>.</li>
+                    <li><strong>Use Bad Weather:</strong> <strong>Fog</strong> caps zombie sight at `18m`; <strong>Rain</strong> shrinks sight (`0.85×`) and muffles sound (`0.70×`); <strong>Storms</strong> slash sight (`0.72×`) and cut gunfire noise more than in half (`0.45×`)!</li>
+                </ul>
+
+                <h3>Vehicles</h3>
+                <p>Click a vehicle near you to <strong>Board</strong> (driver or passenger), rotate/drive it, toggle <strong>Headlights</strong> for wide raycast cones down dark roads, and remember to shut off the <strong>Engine</strong> when parked—running engines emit continuous zombie-luring noise!</p>
+            </div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section class="doc-section" id="sec-6" data-search-title="combat firearms burst full auto attack parry dodge roll impact zombie grab break free pulp corpse traps">
+            <div class="sec-head">
+                <span class="sec-num">SECTION 06</span>
+                <h2>Combat, Firearms, Zombies &amp; Traps</h2>
+            </div>
+            <div class="sec-body">
+                <h3>Your Turn, Attack Macros &amp; Firearms</h3>
+                <p>Select your token on the Tactical Map and right-click an enemy to set your <strong>Target</strong>, or use your token's <strong>Attack Macros</strong> panel:</p>
+                <ul>
+                    <li><strong>To-Hit Math:</strong> <code>1d20 + Strike Bonuses + Fire Mode + Cover + Range + Swarm + Status</code> hits if strictly <strong>greater than target's Effective A.R.</strong> A <strong>Natural 20</strong> always hits (Critical), while modified totals of <code>&lt;= 4</code> (Melee) or <code>&lt;= 8</code> (Ranged) always miss.</li>
+                    <li><strong>Fire Modes:</strong>
+                        <ul>
+                            <li><code>Single Shot</code> (`0`, `1×` dmg, 1 action) · <code>Aimed Shot</code> (`+3` Strike, `1×` dmg, <strong>2 actions</strong>)</li>
+                            <li><code>Short Burst</code> (`+1`, `2×` dmg, 3 rds) · <code>Long Burst</code> (`-1`, `5×` dmg, 10 rds) · <code>Full Auto</code> (`-3`, `10×` dmg, 20 rds) · <code>Wild</code> (`-6`, `1×`)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Quick Reload (<code>🔄</code>) &amp; Maintenance (<code>🧼</code>):</strong> Click <code>🔄</code> beside a firearm macro to swap its empty mag with the fullest compatible loaded magazine in your backpack. Firing increases weapon fouling—clean your gun with a <strong>Cleaning Kit</strong> or <strong>Gun Oil</strong> before jam chance spikes!</li>
+                    <li><strong>Attachments &amp; Natural Weapons:</strong> Scopes (`+2` Strike, `1.5×` range), Red Dots (`+1`), Suppressors (`0.30×` gunshot noise radius!), Bayonets, and any claws/bites/kicks from Mutations appear automatically in your macros.</li>
+                    <li><strong>Called Shots:</strong> Aiming at specific limbs imposes size penalties—Legs/Arms (`-3` Ranged / `0` Melee), Head/Hands/Feet (`-4` Ranged / `-2` Melee).</li>
+                </ul>
+
+                <h3>Defending Yourself (Ties Go to the Defender!)</h3>
+                <ul>
+                    <li><strong>🛡️ Parry (Melee only):</strong> <code>1d20 + Parry</code>. Costs <strong>0 actions</strong> (Auto-Parry) if you have any Hand-to-Hand training beyond <code>None</code>!</li>
+                    <li><strong>💨 Dodge (Melee or Ranged):</strong> <code>1d20 + Dodge</code> (`1` action). Note the official <em>Dead Reign</em> rule: dodging modern gunfire carries a stiff <strong><code>-10</code> penalty</strong>—use hard cover!</li>
+                    <li><strong>🤸 Roll with Impact (Melee only):</strong> <code>1d20 + Roll</code> (`1` action) to halve incoming melee damage on a hit.</li>
+                </ul>
+
+                <h3>Surviving Zombie Encounters</h3>
+                <div class="callout danger">
+                    <span class="callout-title">Three Rules That Save Survivors</span>
+                    <strong>1. Break Grabs Fast:</strong> If a zombie grabs you (<code>✊ Grabbed</code> gives `-4` Strike/Dodge and `-2` Parry), use <strong>💪 Break Free</strong> (1 action opposed <code>P.S.</code> check) before neighboring zombies stack Swarm bonuses.<br>
+                    <strong>2. Avoid Bites Without Armour:</strong> A zombie bite that breaches your armour and S.D.C. to draw flesh HP forces a <strong>Save vs. Infection (`>= 14`)</strong>.<br>
+                    <strong>3. Pulp Downed Corpses (`🔨 Pulp Corpse`):</strong> Knocking a zombie's Torso to <code>0 HP</code> only <strong>Downs</strong> it (`⚠️`)—it can get back up hours later! Stand adjacent and click <strong>🔨 Pulp Corpse</strong> (or blast Torso to `-maxHP`) until it shows <code>💀</code>.
+                </div>
+
+                <h3>Deploying Traps, Flares &amp; Lures</h3>
+                <p>Use the <strong>🪤 Deploy</strong> button on items in your inventory to arm <strong>Bear Traps</strong> (`3d6` leg clamp + bleeding), <strong>Tripwire Bells</strong> (`25m` alarm), <strong>Emergency Flares</strong> (`24m` red light for 30 min), or <strong>Stereo Boomboxes / Timer Alarms</strong> (`65m` / `35m` zombie distraction lures).</p>
+            </div>
+        </section>
+
+        <!-- SECTION 7 -->
+        <section class="doc-section" id="sec-7" data-search-title="mutations project kuro-ame compounds restructuring resolve chrysalis tailored gear abilities">
+            <div class="sec-head">
+                <span class="sec-num">SECTION 07</span>
+                <h2>Project Kuro-Ame: Genetic Mutations</h2>
+            </div>
+            <div class="sec-body">
+                <h3>What Happens When You Mutate</h3>
+                <p>Exposure to scavenged Project Kuro-Ame ampoules (<em>Kuro-Serum</em>, <em>NASDA Gold-Grade</em>, or targeted <em>Type-P Primers</em>), extreme radiation, tainted mutant meat, or Portal Storms pushes your biology toward permanent cellular rewriting.</p>
+                <ol class="step-list">
+                    <li class="step-item">
+                        <span class="step-badge">1</span>
+                        <div><strong>Cellular Restructuring Fever:</strong> When your body crosses its saturation tipping point, you enter a <strong>Cellular Restructuring</strong> fever (lasting several hours; imposes <code>-2</code> Combat and <code>-15%</code> Skills while cells rebuild).</div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-badge">2</span>
+                        <div><strong>Manifest When Ready (<code>⚡ Resolve Mutation</code>):</strong> Once Restructuring finishes, your sheet waits for you with an <strong>⚡ Resolve Mutation</strong> button. Click it to manifest your new mutation (and if you have <code>Robust Genetics</code>, pick between two paths).</div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-badge">3</span>
+                        <div><strong>Crossing the Threshold (Chrysalis):</strong> Deep commitment to a single genetic strain can trigger a violent 24-hour <strong>Chrysalis Fever Coma</strong>. Resolving it (<strong>⚡ Resolve Chrysalis</strong>) permanently transforms you into a Threshold archetype and unlocks Apex powers.</div>
+                    </li>
+                </ol>
+
+                <h3>Countermeasures &amp; Medical Compounds</h3>
+                <ul>
+                    <li><strong>Beta-Blocker IX (Genetic Stabilizer):</strong> Calms systemic physiological instability for 24 in-game hours without removing your existing mutations.</li>
+                    <li><strong>Hakuro Purifier ("White-Out", Type-Z):</strong> Emergency purge serum that strips <code>1d4</code> random Pre-Threshold mutations (and reverses their attribute changes), at the cost of `2d6` HP/S.D.C. shock and 12 hours of sickness. <strong>Never removes Threshold or Apex mutations!</strong></li>
+                </ul>
+
+                <h3>Reading Your Sheet, Gear Locks &amp; Appetite</h3>
+                <ul>
+                    <li><strong>Exact Bonuses &amp; Rolled Dice:</strong> Your <strong>☣️ Project Kuro-Ame — Mutations</strong> panel displays an <strong>Active Mutation Bonuses &amp; Effects</strong> summary plus individual cards for every mutation—including the <strong>exact dice rolled</strong> (e.g. `🎲 1d6 [4] → +4 SPD`), skill/combat/save bonuses, Natural A.R., and rules text.</li>
+                    <li><strong>Active Abilities:</strong> Mutations with active surges (like <em>Adrenal Spark</em>, <em>Second Wind</em>, <em>Adrenal Overdrive</em>, <em>The Zone</em>, <em>Final Spurt</em>, <em>Primal Roar</em>, <em>Corrosive Spit</em>, <em>Necro-Grafting</em>, etc.) appear as clickable buttons with daily use tracking.</li>
+                    <li><strong>Anatomical Gear Locks &amp; Tailoring (<code>🧵 Mark Tailored</code>):</strong> Claws, hooves, digitigrade legs, tails, chitin shells, giant stature, or tall animal ears block wearing standard off-the-rack 1988 clothes, boots, or closed helmets. Right-click an item and select <strong>🧵 Mark Tailored (Refit for Mutations)</strong> once refitted so you can equip it!</li>
+                    <li><strong>Feed the Metabolism:</strong> Strong mutations burn dramatically more calories and water every hour—always carry extra food and clean water!</li>
+                </ul>
+                <div class="callout tip">
+                    <span class="callout-title">Hidden Biology (Mystery Preservation)</span>
+                    To keep survival horror tense, your underlying genetic saturation, affinity %, and instability readings stay hidden with the GM—pay close attention to physical symptoms, hunger spikes, and GM descriptions! Browse all 320 cataloged traits anytime in the <a href="Project%20Kuro-Ame%20Mutation%20Compendium.html">Project Kuro-Ame Mutation Compendium</a>.
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8 -->
+        <section class="doc-section" id="sec-8" data-search-title="dice roller chat commands journal broadcasts map of japan keyboard shortcuts">
+            <div class="sec-head">
+                <span class="sec-num">SECTION 08</span>
+                <h2>Dice Roller, Journal, Map of Japan &amp; Shortcuts</h2>
+            </div>
+            <div class="sec-body">
+                <h3>Chat Dice Commands (`Crypto-Secure Rolls`)</h3>
+                <ul>
+                    <li><strong>Standard Roll:</strong> <code>/r 1d20+4 Strike</code> or <code>/roll 2d6+1d4 Sword Damage</code></li>
+                    <li><strong>Percentile Skill Check:</strong> <code>/r 1d100 &lt;= 65 Prowl</code> (also understands <code>d%</code>, <code>1d%</code>, <code>d100</code>)</li>
+                    <li><strong>Keep / Drop / Advantage:</strong> <code>2d20kh1</code> or <code>2d20adv</code> (advantage), <code>2d20kl1</code> or <code>2d20dis</code> (disadvantage), <code>4d6dl1</code> (drop lowest), <code>4d6dh1</code> (drop highest)</li>
+                    <li><strong>Exploding Dice:</strong> <code>1d6!</code> or <code>3d10!</code> (max rolls explode cleanly in the Roll Card)</li>
+                    <li><strong>Inline Roleplay Rolls:</strong> Embed up to 6 <code>[[2d6+3]]</code> rolls directly inside normal chat messages!</li>
+                </ul>
+
+                <h3>Journal &amp; Strategic Map of Japan</h3>
+                <ul>
+                    <li><strong>Live Broadcasts &amp; Handouts:</strong> When the GM pushes an urgent <strong>NHK 緊急警報放送</strong> alert, newspaper extra, or secret dossier, it pops open on your screen and saves permanently in <strong>Journal &amp; Broadcasts</strong>.</li>
+                    <li><strong>Map of Japan:</strong> Zoom across 1988 Japan, inspect party pins and safe-zone markers shared by the GM, and measure overland road distances between prefectures.</li>
+                </ul>
+
+                <h3>Complete Player Keyboard Shortcut Cheat Sheet</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Shortcut</th><th>Where</th><th>Action</th></tr></thead>
+                        <tbody>
+                            <tr><td><kbd>Ctrl+K</kbd> / <kbd>Cmd+K</kbd></td><td>Anywhere</td><td>Open Global Fuzzy Command Palette (jump views, Health Modal, Shared Pools, Pop-Out Windows)</td></tr>
+                            <tr><td><kbd>/</kbd></td><td>Anywhere</td><td>Expand &amp; focus Table Chat input (in this guide HTML, focuses Guide Search)</td></tr>
+                            <tr><td><kbd>Space</kbd></td><td>Tactical Map (Idle)</td><td>Emit a live Map Ping visible above Fog of War</td></tr>
+                            <tr><td><kbd>Space</kbd></td><td>Tactical Map (Dragging / Measuring)</td><td>Drop a corner waypoint pin along your route</td></tr>
+                            <tr><td><kbd>Backspace</kbd></td><td>Tactical Map (Dragging / Measuring)</td><td>Undo the last waypoint pin</td></tr>
+                            <tr><td><kbd>M</kbd></td><td>Tactical Map</td><td>Toggle Independent Measuring Ruler</td></tr>
+                            <tr><td><kbd>Q</kbd> / <kbd>E</kbd></td><td>Tactical Map (Token / Car Selected)</td><td>Rotate selected token or vehicle counter-clockwise / clockwise</td></tr>
+                            <tr><td><kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd> / <kbd>Ctrl+D</kbd></td><td>Tactical Map (Drawings)</td><td>Copy, Paste at cursor, or Duplicate your own tactical drawings</td></tr>
+                            <tr><td><kbd>Esc</kbd></td><td>Anywhere</td><td>Cancel active tool, clear ruler, or close open modals &amp; menus</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+(function () {
+    'use strict';
+    const root = document.documentElement;
+    const sidebar = document.getElementById('sidebar');
+    const searchInput = document.getElementById('guide-search');
+    const searchStatus = document.getElementById('search-status');
+    const themeBtns = [document.getElementById('theme-toggle'), document.getElementById('mobile-theme-btn')].filter(Boolean);
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const sections = Array.from(document.querySelectorAll('.doc-section'));
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+
+    function applyTheme(theme) {
+        root.dataset.theme = theme;
+        themeBtns.forEach(b => { b.textContent = theme === 'dark' ? '☀️' : '🌙'; });
+        try { localStorage.setItem('ttrpg_guide_theme', theme); } catch (e) {}
+    }
+    try {
+        const saved = localStorage.getItem('ttrpg_guide_theme');
+        if (saved === 'light' || saved === 'dark') applyTheme(saved);
+    } catch (e) {}
+    themeBtns.forEach(b => b.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark')));
+
+    if (mobileMenuBtn && sidebar) {
+        mobileMenuBtn.addEventListener('click', () => sidebar.classList.toggle('is-open'));
+        navLinks.forEach(a => a.addEventListener('click', () => sidebar.classList.remove('is-open')));
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            const q = searchInput.value.trim().toLowerCase();
+            let shown = 0;
+            sections.forEach(sec => {
+                const hit = !q || sec.textContent.toLowerCase().includes(q) || (sec.dataset.searchTitle || '').includes(q);
+                sec.classList.toggle('is-hidden', !hit);
+                if (hit) shown++;
+            });
+            navLinks.forEach(link => {
+                const target = document.getElementById(link.dataset.sec);
+                link.style.display = (target && !target.classList.contains('is-hidden')) ? '' : 'none';
+            });
+            if (searchStatus) {
+                searchStatus.textContent = q ? `${shown} of ${sections.length} sections match "${searchInput.value.trim()}"` : '';
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.activeElement !== searchInput && !e.ctrlKey && !e.metaKey) {
+                e.preventDefault();
+                searchInput.focus();
+            } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+                searchInput.value = '';
+                searchInput.dispatchEvent(new Event('input'));
+                searchInput.blur();
+            }
+        });
+    }
+
+    if ('IntersectionObserver' in window) {
+        const linkById = new Map(navLinks.map(a => [a.dataset.sec, a]));
+        const obs = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(a => a.classList.remove('is-active'));
+                    const active = linkById.get(entry.target.id);
+                    if (active) active.classList.add('is-active');
+                }
+            }
+        }, { rootMargin: '-15% 0px -70% 0px', threshold: 0.01 });
+        sections.forEach(s => obs.observe(s));
+    }
+})();
+</script>
+</body>
+</html>
